@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://huiaz.github.io/2026/12/28/hidden-profile/">
+<meta name="description" content="三张完全相同的选票，背后却可能有三种不同的工单组合。通过一次恢复演练和群体决策实验，理解隐藏剖面。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>三个人都算出 8 分钟，为什么演练跑了 12 分钟？ · 拓展认知边界 002</title>
+<style>
+:root{--background:#faf9f5;--ink:#202d35;--muted:#526166;--accent:#086352;--viz-series-1:#39978c;--viz-series-2:#d27b37;--hair:#d2dcd7;--sheet:#f0f3ee}
+@media(prefers-color-scheme:dark){:root{--background:#151f23;--ink:#e5eeea;--muted:#b2c0bf;--accent:#81d6c5;--viz-series-1:#52b7ad;--viz-series-2:#ffad61;--hair:#384f52;--sheet:#1c2b2f}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--background);font:17px/1.95 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+article{width:min(100% - 40px,750px);margin:0 auto;padding:clamp(26px,6vw,72px) 0 84px;overflow-wrap:anywhere}
+nav{font-size:14px;margin-bottom:14px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}header{border-top:4px solid var(--accent);border-bottom:1px solid var(--hair);padding:18px 0 22px}
+header p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+header strong{color:var(--accent);letter-spacing:.06em}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(27px,5.1vw,39px);margin:22px 0 18px}h2{margin:2.1em 0 .9em;font-size:clamp(21px,3.6vw,26px)}
+h3{font-size:18px;margin:1.6em 0 .5em}
+a{color:var(--accent);text-underline-offset:4px}
+blockquote{margin:1.5em 0;padding:1px 1.2em;border-left:3px solid var(--accent);background:var(--sheet)}
+
+ul{padding-left:1.4em}li{margin:.3em 0}li::marker{color:var(--accent)}
+#experiment{margin:1.6em 0;padding:clamp(14px,3vw,25px);background:var(--sheet);border-radius:14px;font-variant-numeric:tabular-nums;line-height:1.55}
+#experiment fieldset{border:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+#experiment legend{padding:0 0 14px;font-weight:600;font-size:1em}
+#experiment input{width:1px;height:1px;position:absolute;clip-path:inset(50%);margin:0}
+#experiment label{display:flex;align-items:center;justify-content:center;flex:1 1 112px;min-height:44px;white-space:nowrap;border:1px solid var(--hair);border-radius:8px;cursor:pointer;background:var(--background);color:var(--ink);font-size:15px}
+#experiment input:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px}
+#experiment input:checked+label{background:var(--accent);color:var(--sheet);font-weight:600}
+.outcome{display:none;flex:0 0 100%;padding-top:8px}
+#group1:checked~.result1,#group2:checked~.result2,#group3:checked~.result3{display:block}
+.timing{display:grid;grid-template-columns:auto 1fr 4.4em;align-items:center;gap:10px;font-size:15px;margin:10px 0}
+.timing>span:last-child{text-align:right}
+.rail{background:var(--hair);border-radius:5px;display:flex;height:20px;overflow:hidden}
+.base{width:50%;background:var(--viz-series-1)}
+.extra{width:calc(100% / 6);background:var(--viz-series-2);box-sizing:border-box;border-left:2px solid var(--sheet)}
+.alt{width:calc(1100% / 12);background:var(--muted)}
+#experiment p{font-size:15px;margin:14px 0 0}
+#experiment p strong{color:var(--accent)}
+@media(max-width:540px){body{font-size:16px}article{width:calc(100% - 32px)}#experiment label{flex-basis:100%;font-size:15px}.timing{gap:6px;font-size:14px}}
+@media print{body{font-size:11pt;background:white;color:black}article{padding:0;width:100%}h1,h2,h3{break-after:avoid}blockquote,#experiment{break-inside:avoid}#experiment{print-color-adjust:exact}#experiment label,#experiment input{display:none}.outcome{display:block}}
+</style>
+</head>
+<body><main><article>
+<nav aria-label="博客导航"><a href="https://huiaz.github.io/">← 博客首页</a></nav>
+<header>
+<p><strong>拓展认知边界 · 第 002 篇</strong>　2026 年 12 月 28 日 · 群体决策 × 可靠性工程 × 社会心理学</p>
+<h1 id="三个人都算出-8-分钟为什么演练跑了-12-分钟">三个人都算出 8 分钟，为什么演练跑了 12 分钟？</h1>
+<p>预计阅读 5 分钟 · 难度 ★★★☆☆</p>
+</header>
+<p>一次恢复演练开始前，三位工程师各自在纸上写下选择，折起来，放在桌子中央。谁也没看过别人的答案。</p>
+<p>展开三张纸，上面写的居然一模一样。</p>
+<blockquote>
+<p>选甲。甲要 8 分钟，乙要 11 分钟。</p>
+</blockquote>
+<p>你是主持人。眼下只剩一分钟，够你追问一句。你会请大家再算一遍，还是请他们念出自己手里那张工单的编号？</p>
+<h2 id="一把三张纸翻过来">一、把三张纸翻过来</h2>
+<p>这是一个虚构的演练。两套方案能恢复到相同状态，目标只有一个，谁快就选谁。</p>
+<p>大家拿到的总表上，甲的基础恢复需要 6 分钟，乙从开始到可用一共需要 11 分钟。甲还有收尾工作，每人各收到一张耗时 2 分钟的工单。所有收尾工作都在基础恢复完成后串行执行。同一编号只做一次，三人手里的工单合起来就是全部收尾工作。</p>
+<p>于是，每个人按自己手里的资料，都算出了 6 加 2 等于 8。</p>
+<p><strong>如果连三个人的算式都相同，我们还能漏掉什么？</strong></p>
+<figure id="experiment"><fieldset><legend>换一组工单编号，哪套方案更快？</legend>
+<input type="radio" name="tickets" id="group1" checked><label for="group1">17、17、17</label>
+<input type="radio" name="tickets" id="group2"><label for="group2">17、17、41</label>
+<input type="radio" name="tickets" id="group3"><label for="group3">17、23、41</label>
+<div class="outcome result1">
+<div class="timing"><span>甲</span><span class="rail" aria-hidden="true"><i class="base"></i><i class="extra"></i></span><span>8 分钟</span></div>
+<div class="timing"><span>乙</span><span class="rail" aria-hidden="true"><i class="alt"></i></span><span>11 分钟</span></div>
+<p>17、17、17 对应 1 项工作。甲用时 6 ＋ 1 × 2 ＝ 8 分钟。<strong>甲快 3 分钟。</strong></p>
+</div>
+<div class="outcome result2">
+<div class="timing"><span>甲</span><span class="rail" aria-hidden="true"><i class="base"></i><i class="extra"></i><i class="extra"></i></span><span>10 分钟</span></div>
+<div class="timing"><span>乙</span><span class="rail" aria-hidden="true"><i class="alt"></i></span><span>11 分钟</span></div>
+<p>17、17、41 对应 2 项工作。甲用时 6 ＋ 2 × 2 ＝ 10 分钟。<strong>甲快 1 分钟。</strong></p>
+</div>
+<div class="outcome result3">
+<div class="timing"><span>甲</span><span class="rail" aria-hidden="true"><i class="base"></i><i class="extra"></i><i class="extra"></i><i class="extra"></i></span><span>12 分钟</span></div>
+<div class="timing"><span>乙</span><span class="rail" aria-hidden="true"><i class="alt"></i></span><span>11 分钟</span></div>
+<p>17、23、41 对应 3 项工作。甲用时 6 ＋ 3 × 2 ＝ 12 分钟。<strong>乙快 1 分钟。</strong></p>
+</div>
+</fieldset></figure>
+<p>演练当天，三张纸的背面分别写着“17，核对清单”“23，重建索引”“41，预热缓存”。</p>
+<p>假设你是拿着 41 号工单的那个人。听到 17 号时，算上自己手里的那一项，你在心里得到 6 ＋ 2 ＋ 2 ＝ 10 分钟。甲还领先一分钟。等同事再报出 23 号，你已经知道甲要 12 分钟了。可此时白板上只有 17 和 23，另外两位同事算出来的仍是 10 分钟。</p>
+<p>你只要说出“我这里还有 41 号”，就能让全桌人改变选择。可就在一分钟前，你也真心实意地投了甲。</p>
+<p>三种情形中，票数相同，个人估时相同，连每个人的算式都相同。只看纸的正面，再高明的主持人也无法区分这三种情形。<strong>在把工单压缩成一句“我选甲”时，大家都略去了工单编号。恰好靠它就能看出，三个人算的是不是同一件事。</strong></p>
+<h2 id="二线索一条都没少为什么讨论也会错过它们">二、线索一条都没少，为什么讨论也会错过它们？</h2>
+<p>当三个人手里的工单各不相同时，这道题就具备了社会心理学中<strong>隐藏剖面</strong>的特征。每个人依靠局部材料都会偏向一个选项，分散在不同人手中的线索合在一起，才显出另一个选项的优势。没有人需要刻意隐瞒什么。</p>
+<p>1985 年，斯塔瑟和泰特斯让大学生四人一组，从三名虚构的学生会主席候选人中选出一人。研究者先请另一批人评价各项特征。按照这套评价，候选人甲有 8 项积极特征，另两人各有 4 项。</p>
+<p>有些组的成员都拿到了完整材料。在另一些组里，甲的 8 项优点拆成四份，每人只看到其中 2 项。研究者还调整了其他候选人资料的分配方式。各组掌握的信息总量在去重后相同，讨论结束时的选择却相差很大。</p>
+<ul>
+<li>完整材料组中，18 组里有 <strong>15 组</strong>选甲，约占 83%。</li>
+<li>两种分散材料组合计，在作出决定的 38 组中，只有 <strong>7 组</strong>选甲，约占 18%。另有一组没达成决定。</li>
+</ul>
+<p>这是<a href="https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/vorlesungkommunikation/stasser_titus_unsharedinfogroupdisc_jpsp1985.pdf#page=6">原论文表 2、表 3 中的实验结果</a>。这里统计的是选中甲的小组比例。候选人的优劣取决于实验如何设计，这两个百分比也不能直接拿来预测一次真实评审的成败。</p>
+<p>一条大家都知道的消息，有四个人可以把它带进讨论。只写在你那张纸上的消息，一旦你觉得“这点小事不值得打断大家”，它就失去了唯一的发言人。</p>
+<h2 id="三把第一轮发言留给什么">三、把第一轮发言留给什么？</h2>
+<p>有人可能会说，那就先匿名投票，免得资深同事影响新人。回头看看开场，三张纸本来就是独立写下的。哪怕把名字全擦掉，工单编号仍然留在纸背上。</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/20438225/">2010 年的一项研究</a>做了一个更细的区分。在前三个实验中，研究者控制了参与者随后读到的材料，改变了他们是否提前获知研究者安排的“同伴偏好”。提前得知偏好的人更难找出完整材料所支持的选项。即使有一位同伴支持正确选项，这种影响仍然存在。第四个实验把问题带回了三人面对面讨论，也观察到了相似结果。</p>
+<p>这给主持人一个可以试验的小改动。把“大家倾向哪套方案”放到第二轮。第一轮留给一个更具体的问题。</p>
+<blockquote>
+<p>你手里有哪条记录，可能还没有出现在这张总表里？请报一下编号，再说它会改动哪一项。</p>
+</blockquote>
+<p>比如，把“我也选甲”换成“我拿到 23 号工单，重建索引要两分钟，计时表里包含它了吗？”</p>
+<p>如何判断这样的会议有没有改善？<a href="https://pubmed.ncbi.nlm.nih.gov/21896790/">2012 年发表的一项元分析</a>汇总了 65 项研究，涉及 3,189 个小组。研究者发现，决策质量与两种指标都呈正相关。其中，<strong>可用的独有线索有多大比例被提到</strong>，与决策质量的关联更强。另一个指标关心的是讨论内容中有多大比例属于独有线索。这两种算法可以对照<a href="https://citeseerx.ist.psu.edu/document?doi=da0310875280ee58f0e1b4ebd61fcac1da5d0594&amp;repid=rep1&amp;type=pdf#page=3">论文原文中的例子</a>来看。</p>
+<p>在事先知道全部工单的演练里，可以据此做一次小检查。即使大家用半场会议反复讨论 17 号工单，只要 23 和 41 从未出现，三项独有线索就只覆盖了三分之一。真实故障中，没人事先知道有多少线索还没出现，这时可以列出尚未核对的记录来源，别给一个未知的分母填上 100%。</p>
+<h2 id="四把这招带到一场展览里">四、把这招带到一场展览里</h2>
+<p>假设你要为一场小型展览选场地。甲馆的基础报价比乙馆的全包价低 5,000 元。灯光、搭建和运输负责人各带回一张来自甲馆的 2,000 元附加费报价，单看自己的报价，三人都觉得甲馆划算。</p>
+<p>现在你知道该向场馆索要什么了。拿到收费明细，查一查这三笔钱是否对应同一项“夜间进场费”。如果每场只收一次，甲馆仍便宜 3,000 元。如果是三项分别计费的服务，乙馆反而便宜 1,000 元。</p>
+<p>再回到演练。哪怕 17、23、41 确实是三项不同的工作，如果它们能在第 6 分钟同时开始，两分钟后一起结束，甲又只需要 8 分钟。认清每条信息的身份之后，还得看它们怎样共同影响结果。</p>
+<p>下次遇到全票通过，不妨留一分钟，先做一次反向检查。</p>
+<p><strong>能否写出两份都符合当前表决结果、却会让你作出相反决策的事实清单？</strong> 如果可以，找出两份清单最先出现差异的地方。那就是下一句值得问的话。</p>
+<h2 id="五今日理解检验">五、今日理解检验</h2>
+<h3 id="1-原理理解">1. 原理理解</h3>
+<p>沿用开场的规则，三人都独立估计甲要 8 分钟，乙要 11 分钟。只再收集以下一项，哪项足以确定更快的方案？</p>
+<ul>
+<li>A. 每个人对估时的信心分数</li>
+<li>B. 三张工单中不同编号的数量</li>
+<li>C. 三人再次匿名表决的票数</li>
+</ul>
+<h3 id="2-数值应用">2. 数值应用</h3>
+<p>甲的基础恢复耗时 7 分钟。三人分别拿到 12 号、12 号、35 号工单。12 号耗时 2 分钟，35 号耗时 3 分钟。同号只做一次，不同工单都在基础恢复后串行执行，没有其他工作。甲一共需要多少分钟？</p>
+<h3 id="3-跨情境迁移">3. 跨情境迁移</h3>
+<p>一次模拟展览评审中，甲乙两组各有 6 条独有线索，每条在组内只发给一个人。甲组提到其中 2 条，各重复多次。乙组提到其中 4 条，各说一次。按“提到过的不同独有线索数 ÷ 可用独有线索总数”计算，哪组覆盖率更高？</p>
+<ul>
+<li>A. 甲组</li>
+<li>B. 乙组</li>
+<li>C. 两组相同</li>
+</ul>
+</article></main></body></html>
