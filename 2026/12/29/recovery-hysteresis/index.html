@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://huiaz.github.io/2026/12/29/recovery-hysteresis/">
+<meta name="description" content="均匀分流和集中分流，都让错误消失了四秒。动手切换四种方案，再到一座荷兰浅湖看看，为什么去程和回程会有不同的转折点。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>同样分流 80 个请求，为什么一种方案一撤就复发？ · 拓展认知边界 003</title>
+<style>
+:root{--background:#faf9f5;--ink:#202d35;--muted:#526166;--accent:#086352;--viz-series-1:#39978c;--viz-series-2:#d27b37;--hair:#d2dcd7;--sheet:#f0f3ee}
+@media(prefers-color-scheme:dark){:root{--background:#151f23;--ink:#e5eeea;--muted:#b2c0bf;--accent:#81d6c5;--viz-series-1:#52b7ad;--viz-series-2:#ffad61;--hair:#384f52;--sheet:#1c2b2f}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--background);font:17px/1.95 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+article{width:min(100% - 40px,750px);margin:0 auto;padding:clamp(26px,6vw,72px) 0 84px;overflow-wrap:anywhere}
+nav{font-size:14px;margin-bottom:14px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}header{border-top:4px solid var(--accent);border-bottom:1px solid var(--hair);padding:18px 0 22px}
+header p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+header strong{color:var(--accent);letter-spacing:.06em}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(27px,5.1vw,39px);margin:22px 0 18px}h2{margin:2.1em 0 .9em;font-size:clamp(21px,3.6vw,26px)}
+h3{font-size:18px;margin:1.6em 0 .5em}
+a{color:var(--accent);text-underline-offset:4px}
+blockquote{margin:1.5em 0;padding:1px 1.2em;border-left:3px solid var(--accent);background:var(--sheet)}
+table{width:100%;font-size:.91em;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.65}
+th,td{padding:.68em .6em;border-bottom:1px solid var(--hair);vertical-align:top}
+th{background:var(--sheet)}
+ul{padding-left:1.4em}li{margin:.3em 0}li::marker{color:var(--accent)}
+
+#experiment{padding:clamp(14px,3vw,24px);background:var(--sheet);border-radius:12px;margin:24px 0;font-variant-numeric:tabular-nums;line-height:1.6}
+#experiment b{font-size:17px}
+#experiment p{margin:0 0 12px;color:var(--muted);font-size:14px}
+fieldset{margin:0;border:0;padding:0;min-width:0}
+legend{font-size:14px;padding:0;margin-bottom:9px;color:var(--muted)}
+input[type=radio]{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0}
+label{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--hair);width:calc(25% - 6px);border-radius:8px;font-size:15px;min-height:44px;margin-right:8px;white-space:nowrap}
+label:last-of-type{margin-right:0}
+label:hover{border-color:var(--accent)}
+input:checked+label{color:var(--sheet);background:var(--accent);border-color:var(--accent);font-weight:600}
+input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.result{display:none;margin-top:18px}
+#flow60:checked~.r60,#flow40:checked~.r40,#flow50:checked~.r50,#flow49:checked~.r49{display:block}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);font-size:14px;text-align:center}
+.bar{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted)}
+.bar strong{color:var(--ink);font-size:17px}
+.track{height:92px;width:100%;border-bottom:1px solid var(--muted);display:flex;align-items:end;justify-content:center;position:relative}
+.track:after{content:"";position:absolute;width:100%;bottom:50%;border-top:1px dashed var(--ink)}
+.fill{display:block;width:40%;max-width:45px;background:var(--viz-series-1);border-radius:4px 4px 0 0}
+.slow{background:var(--viz-series-2)}
+.summary{margin:14px 0 0;border-top:1px solid var(--hair);padding-top:12px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.summary strong{color:var(--accent);font-size:16px}
+@media(max-width:540px){body{font-size:16px}article{width:calc(100% - 32px)}table,.bars{font-size:13px}td,th{padding:8px 3px}th:first-child{width:33%}label{width:calc(50% - 4px);margin:0 8px 8px 0;font-size:14px}label:nth-of-type(2n){margin-right:0}.summary{flex-wrap:wrap}.result{margin-top:8px}}
+@media print{body{font-size:11pt;background:white;color:black}article{padding:0;width:100%}h1,h2,h3{break-after:avoid}table,blockquote,.result{break-inside:avoid}#experiment{print-color-adjust:exact}.result{display:block}label,input,legend{display:none}.track{height:48px}}
+</style>
+</head>
+<body><main><article>
+<nav aria-label="博客导航"><a href="https://huiaz.github.io/">← 博客首页</a></nav>
+<header>
+<p><strong>拓展认知边界 · 第 003 篇</strong>　2026 年 12 月 29 日 · 可靠性工程 × 动力系统 × 湖泊生态学</p>
+<h1 id="同样分流-80-个请求为什么一种方案一撤就复发">同样分流 80 个请求，为什么一种方案一撤就复发？</h1>
+<p>预计阅读 5 分钟 · 难度 ★★★☆☆</p>
+</header>
+<p>流量高峰只持续了一秒。峰值过去，入口流量回到了平时的每秒 80 个请求，服务却每秒拒绝 20 个。你可以把接下来 4 秒里的 80 个请求交给备用集群。备用集群接得住，也不会把请求送回来。</p>
+<p>同样分流 80 个请求，集中在前两秒做，会比均匀分摊到四秒更有用吗？</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主集群收到的请求数</th>
+<th style="text-align: right;">第 1 秒</th>
+<th style="text-align: right;">第 2 秒</th>
+<th style="text-align: right;">第 3 秒</th>
+<th style="text-align: right;">第 4 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">甲，均匀分流</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: left;">乙，集中分流</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+</tr>
+</tbody>
+</table>
+<p>两套方案都给主集群留下 240 个请求。再告诉你一个好消息，<strong>这 4 秒里，两套方案都没有拒绝任何请求。</strong></p>
+<p>第 5 秒，主集群照常收到 80 个请求。你愿意在哪一份演练记录上签下“已恢复”？</p>
+<h2 id="一消失的是拒绝还是积压">一、消失的是拒绝，还是积压？</h2>
+<p>先把系统缩成一个能手算的模型。下面的数字都是为这次推演设计的。</p>
+<p>主集群最多能留下 40 个请求排队。高峰那一秒，原本空闲的主集群收到了 140 个请求，处理了 100 个。演练开始时，队列已满。每秒开始时看一眼积压，决定这一秒的处理能力。</p>
+<ul>
+<li>排队少于 20 个，最多处理 100 个。</li>
+<li>排队达到或超过 20 个，最多处理 60 个。假设这时系统需要把一部分资源花在内存回收上。</li>
+</ul>
+<p>每秒把旧积压和新请求加起来，先扣掉当秒能处理的数量。剩下的最多留下 40 个，多出的才拒绝。这里忽略重试和秒内的先后顺序。</p>
+<p>拿一张纸，先算甲的第一秒。开头积了 40 个，又来 60 个，处理 60 个，结束时还剩 <strong>40 个</strong>。没有拒绝，也没腾出一个位置。把这行抄四遍，就是甲的全部记录。</p>
+<p>乙的第一秒结束时剩 <strong>20 个</strong>。这个数字有点微妙，刚好还在慢的那一档。第二秒又只来了 40 个，处理完 60 个，队列清空。等第 3 秒流量回到 80 时，主集群已经能处理 100 个了。</p>
+<section id="experiment" aria-label="切换分流方案，比较队列积压">
+<b>每秒结束时，还积压多少个请求？</b>
+<p>虚线标出 20 个请求。积压低于这条线，下一秒才能回到快档。</p>
+<fieldset><legend>主集群每秒收到的请求数（前两秒 → 后两秒）</legend>
+<input type="radio" id="flow60" name="flow" aria-controls="result60" checked><label for="flow60">60 → 60</label><input type="radio" id="flow40" name="flow" aria-controls="result40"><label for="flow40">40 → 80</label><input type="radio" id="flow50" name="flow" aria-controls="result50"><label for="flow50">50 → 70</label><input type="radio" id="flow49" name="flow" aria-controls="result49"><label for="flow49">49 → 71</label>
+<div class="result r60" id="result60"><div class="bars"><div class="bar"><span>第 1 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:100%"></span></span><strong>40</strong></div><div class="bar"><span>第 2 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:100%"></span></span><strong>40</strong></div><div class="bar"><span>第 3 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:100%"></span></span><strong>40</strong></div><div class="bar"><span>第 4 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:100%"></span></span><strong>40</strong></div><div class="bar"><span>第 5 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:100%"></span></span><strong>40</strong></div></div><div class="summary"><span>到达量　60、60、60、60、80</span><strong>第 5 秒拒绝 20 个</strong></div></div>
+<div class="result r40" id="result40"><div class="bars"><div class="bar"><span>第 1 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:50%"></span></span><strong>20</strong></div><div class="bar"><span>第 2 秒</span><span class="track" aria-hidden="true"><span class="fill" style="height:0%"></span></span><strong>0</strong></div><div class="bar"><span>第 3 秒</span><span class="track" aria-hidden="true"><span class="fill" style="height:0%"></span></span><strong>0</strong></div><div class="bar"><span>第 4 秒</span><span class="track" aria-hidden="true"><span class="fill" style="height:0%"></span></span><strong>0</strong></div><div class="bar"><span>第 5 秒</span><span class="track" aria-hidden="true"><span class="fill" style="height:0%"></span></span><strong>0</strong></div></div><div class="summary"><span>到达量　40、40、80、80、80</span><strong>第 5 秒拒绝 0 个</strong></div></div>
+<div class="result r50" id="result50"><div class="bars"><div class="bar"><span>第 1 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:75%"></span></span><strong>30</strong></div><div class="bar"><span>第 2 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:50%"></span></span><strong>20</strong></div><div class="bar"><span>第 3 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:75%"></span></span><strong>30</strong></div><div class="bar"><span>第 4 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:100%"></span></span><strong>40</strong></div><div class="bar"><span>第 5 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:100%"></span></span><strong>40</strong></div></div><div class="summary"><span>到达量　50、50、70、70、80</span><strong>第 5 秒拒绝 20 个</strong></div></div>
+<div class="result r49" id="result49"><div class="bars"><div class="bar"><span>第 1 秒</span><span class="track" aria-hidden="true"><span class="fill slow" style="height:72.5%"></span></span><strong>29</strong></div><div class="bar"><span>第 2 秒</span><span class="track" aria-hidden="true"><span class="fill" style="height:45%"></span></span><strong>18</strong></div><div class="bar"><span>第 3 秒</span><span class="track" aria-hidden="true"><span class="fill" style="height:0%"></span></span><strong>0</strong></div><div class="bar"><span>第 4 秒</span><span class="track" aria-hidden="true"><span class="fill" style="height:0%"></span></span><strong>0</strong></div><div class="bar"><span>第 5 秒</span><span class="track" aria-hidden="true"><span class="fill" style="height:0%"></span></span><strong>0</strong></div></div><div class="summary"><span>到达量　49、49、71、71、80</span><strong>第 5 秒拒绝 0 个</strong></div></div>
+</fieldset></section>
+<p>甲买到了四秒钟的安静。乙借前两秒改变了第三秒的处理能力。</p>
+<h2 id="二少送一个真的有用吗">二、少送一个，真的有用吗？</h2>
+<p>把前两秒都改成每秒 50 个，后两秒相应改成 70 个。总量不变。积压依次走过 <strong>30、20、30、40</strong>。到了第 5 秒，又要拒绝 20 个请求。</p>
+<p>现在只把前两秒各挪走一个请求，分别补到后两秒。新排法是 <strong>49、49、71、71</strong>。请先预测第二秒末的积压，再往下看。</p>
+<p>第二秒末剩 18 个。第三秒有 18 ＋ 71 ＝ 89 个待处理，已经低于恢复后的处理能力。只挪动两个请求，队列就从重新堆满变成了彻底清空。</p>
+<p>这里发生了一个循环。积压让系统变慢，变慢又让积压更难消退。于是，<strong>同样每秒来 80 个请求，空队列能一直保持空，满队列也能一直保持满。</strong> 要判断下一秒会怎样，还得知道这一秒留下了多少积压。</p>
+<p>试着把入口流量一级一级调高，再沿原路调低，每一级都等到积压稳定。在这个模型中，从空队列出发，要持续超过每秒 100 个才会积压到慢档。从满队列出发，要持续低于每秒 60 个才会开始消化积压。去程和回程在不同位置发生转变，这种现象叫作<strong>滞回</strong>。系统用积压“记住”了那一秒的高峰。</p>
+<p>这些数字来自模型的假设。真实系统中，<strong>触发一次故障的因素，和让它一直持续的因素，可能是两件事。</strong> <a href="https://sre.google/sre-book/addressing-cascading-failures/#service-unavailability">谷歌的可靠性工程教材</a>举了一个例子，过载使一批实例崩溃后，原来跑得很轻松的流量，可能足以把剩下的实例也压垮。</p>
+<h2 id="三把时钟拨快到三十年">三、把时钟拨快到三十年</h2>
+<p>荷兰的费吕沃湖（Veluwe）曾经有大片水生植物。湖水逐渐变浑时，水下的植物越来越难得到光。假设把湖水中的总磷浓度逐步降回去，你会预计水草沿着原来的路线长回来吗？</p>
+<p>2007 年发表的<a href="https://d-nb.info/1238985645/34#page=1">浅湖生态研究综述</a>介绍了这座湖约三十年的观测。<a href="https://www.aslo.org/wp-content/uploads/ecodas9_106.pdf#page=7">湖沼与海洋科学协会刊载的案例回顾</a>给出了两组数字。水草消失时，湖水总磷浓度高于每升 0.20 毫克。等水草重新长回来，浓度已降到每升约 0.10 毫克。</p>
+<p>水草在这里有个双重身份。它需要光，也能帮助维持清澈的水体。水草减少以后，风浪和在湖底觅食的鱼更容易搅起沉积物。即便藻类已经减少，悬浮的泥沙仍会遮光，妨碍水草回来。湖水恢复清澈的过程中，在湖底觅食的鱼减少了，斑马贻贝也回来了。</p>
+<p>这两个浓度描述的是一座湖走过的路。现场有多个条件同时变化，仅凭这段历史无法证明总磷独自决定了转变，也不能把这两个数字当成别处的治理标准。回到机房，把“水草”和“光照”换成“处理能力”和“积压”，可以这样追问。</p>
+<blockquote>
+<p>高峰改变了系统的什么状态？高峰过去后，这个状态有没有反过来维持故障？</p>
+</blockquote>
+<h2 id="四怎样区分还要再等一会儿和等下去也没用">四、怎样区分“还要再等一会儿”和“等下去也没用”？</h2>
+<p>给开头的模型做一个小手术。让主集群始终能处理 100 个请求，其他条件不变。从满队列开始，每秒来 80 个，即使完全不分流，积压也会从 40 降到 20，再降到 0。第一秒末还有积压，但再等一秒就能排空。</p>
+<p>所以，看到高峰过去后故障还在，先别急着认定存在滞回。一个更有区分力的做法，是在隔离的回放环境里，给两次实验相同的后续流量，只改变开头有没有经历过冲击。留足排空时间，比较积压、有效完成量和重试量。若两次表现持续分离，再单独改变怀疑中的反馈环节，看差异会不会消失。</p>
+<p><a href="https://www.usenix.org/system/files/osdi22-huang-lexiang.pdf#page=12">2022 年一项数据库实验的图 5</a>恰好展示了这种差异。研究者把数据库主节点可用的处理器资源临时削减 80%。限制持续 9 秒时，系统随后恢复。持续 10 秒时，限制解除后，客户端重试继续放大负载，系统在 500 秒的实验中没有恢复。图里只画出了前 150 秒。这里维持故障的是重试，和前面假设的内存回收机制有所不同。</p>
+<p>回到值班记录。你可以把“分流后没有报错”拆成两栏来写。第一栏记录干预期间有没有拒绝请求。第二栏记录<strong>撤掉干预、恢复原负载以后，积压是否还能自行消退</strong>。开头两份记录真正的区别，就在第二栏。</p>
+<h2 id="五今日理解检验">五、今日理解检验</h2>
+<h3 id="1-原理判断">1. 原理判断</h3>
+<p>在开头的模型里，同样是每秒 80 个新请求，空队列可以一直为空，满队列可以一直为满。哪一条规则让这两种结果能够同时成立？</p>
+<ul>
+<li>A. 每秒都重新统计一次拒绝数</li>
+<li>B. 积压达到 20 个后，每秒处理上限从 100 降到 60</li>
+<li>C. 四秒内允许把 80 个请求交给备用集群</li>
+</ul>
+<h3 id="2-数值应用">2. 数值应用</h3>
+<p>沿用开头的排队和处理规则，这次不限制分流总量和时长。从积压 40 个开始，暂时让主集群每秒只收到 55 个请求。分流只能按整秒执行。至少要分流几秒，才能在恢复每秒 80 个请求的第一秒，就让主集群拥有每秒 100 个的处理能力？</p>
+<h3 id="3-跨情境迁移">3. 跨情境迁移</h3>
+<p>一座假想温室在温度升到 28℃ 时打开通风窗，降到 24℃ 时关窗，中间保持原状态。上午从 22℃、关窗开始，先升至 26℃，再升至 30℃，最后降回 26℃。两次经过 26℃ 时，窗户依次是什么状态？</p>
+<ul>
+<li>A. 先关后开</li>
+<li>B. 先开后关</li>
+<li>C. 两次都关</li>
+</ul>
+</article></main></body></html>
