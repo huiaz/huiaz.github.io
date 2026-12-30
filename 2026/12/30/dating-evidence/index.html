@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://huiaz.github.io/2026/12/30/dating-evidence/">
+<meta name="description" content="一根木梁能给登岛和建屋定年吗？从公元 1021 年的北欧人足迹到一份相差四分钟的故障记录，试试一条证据究竟能把时间限定到哪一步。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>一根木梁，为什么既能证明“不早于”，又能证明“不晚于”？ · 拓展认知边界 004</title>
+<style>
+:root{--background:#faf9f5;--ink:#202d35;--muted:#526166;--accent:#086352;--viz-series-1:#39978c;--viz-series-2:#d27b37;--hair:#d2dcd7;--sheet:#f0f3ee}
+@media(prefers-color-scheme:dark){:root{--background:#151f23;--ink:#e5eeea;--muted:#b2c0bf;--accent:#81d6c5;--viz-series-1:#52b7ad;--viz-series-2:#ffad61;--hair:#384f52;--sheet:#1c2b2f}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--background);font:17px/1.95 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+article{width:min(100% - 40px,750px);margin:0 auto;padding:clamp(26px,6vw,72px) 0 84px;overflow-wrap:anywhere}
+nav{font-size:14px;margin-bottom:14px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}header{border-top:4px solid var(--accent);border-bottom:1px solid var(--hair);padding:18px 0 22px}
+header p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+header strong{color:var(--accent);letter-spacing:.06em}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(27px,5.1vw,39px);margin:22px 0 18px}h2{margin:2.1em 0 .9em;font-size:clamp(21px,3.6vw,26px)}
+h3{font-size:18px;margin:1.6em 0 .5em}
+a{color:var(--accent);text-underline-offset:4px}
+blockquote{margin:1.5em 0;padding:1px 1.2em;border-left:3px solid var(--accent);background:var(--sheet)}
+table{width:100%;font-size:.91em;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.65}
+th,td{padding:.68em .6em;border-bottom:1px solid var(--hair);vertical-align:top}
+th{background:var(--sheet)}table:nth-of-type(2) td:first-child{width:28%}
+ul{padding-left:1.4em}li{margin:.3em 0}li::marker{color:var(--accent)}
+
+#experiment{margin:1.6em 0;padding:clamp(14px,3vw,23px);border:1px solid var(--hair);border-radius:13px;background:var(--sheet);line-height:1.55;font-size:15px;font-variant-numeric:tabular-nums}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend{padding:0;font-size:16px;font-weight:650;margin-bottom:10px}
+input[type=checkbox]{height:1px;width:1px;clip-path:inset(50%);position:absolute;margin:0}
+label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 12px;border-radius:8px;cursor:pointer;border:1px solid var(--hair);width:calc(50% - 5px);background:var(--background);color:var(--muted);font-size:14px}
+label+input+label{margin-left:10px}
+label:before{content:"";display:inline-grid;place-content:center;border:1px solid currentColor;border-radius:4px;width:16px;height:16px;flex:none;font-size:13px}
+input:checked+label{color:var(--accent);border-color:var(--accent)}
+input:checked+label:before{content:"✓";background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+label:hover{box-shadow:0 0 0 1px var(--accent)}
+.scene{margin:20px 0 0;text-align:center;border-top:1px solid var(--hair);padding-top:16px}
+.scene b{font-size:18px}
+.axis{display:flex;position:relative;margin:12px 10% 18px}
+.axis:before{content:"";width:12px;height:12px;box-shadow:0 0 0 3px var(--sheet);background:var(--ink);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.axis i{width:50%;border-top:2px dashed var(--hair);position:relative}
+.axis i:after{content:"";width:8px;height:8px;position:absolute;top:-6px;border-top:2px solid currentColor;border-left:2px solid currentColor;display:none}
+.before{color:var(--accent)}
+.after{color:var(--viz-series-2)}
+.before:after{left:0;transform:rotate(-45deg)}
+.after:after{right:0;transform:rotate(135deg)}
+#island:checked~.scene .before,#house:checked~.scene .after{border-top:2px solid currentColor}
+#island:checked~.scene .before:after,#house:checked~.scene .after:after{display:block}
+.bounds{display:grid;grid-template-columns:1fr 1fr}
+.bounds div{display:grid;gap:3px;padding:0 5px}
+.bounds div+div{border-left:1px solid var(--hair)}
+.bounds span{color:var(--muted);font-size:14px}
+.bounds strong{font-size:17px}
+.bounds em{font-style:normal;color:var(--muted)}
+#island:not(:checked)~.scene .land strong,#island:checked~.scene .land em,#house:not(:checked)~.scene .built strong,#house:checked~.scene .built em{display:none}
+@media(max-width:570px){body{font-size:16px}article{width:calc(100% - 32px)}table{font-size:14px}th,td{padding:9px 6px}blockquote{padding:1px 1em}label{width:100%}label+input+label{margin:8px 0 0}.bounds strong,.bounds em{font-size:14px}.bounds span{font-size:13px}.scene b{font-size:16px}}
+@media print{body{font-size:11pt;background:white;color:black}article{padding:0;width:100%}h1,h2,h3{break-after:avoid}table,blockquote,#experiment{break-inside:avoid}#experiment{print-color-adjust:exact}}
+</style>
+</head>
+<body><main><article>
+<nav aria-label="博客导航"><a href="https://huiaz.github.io/">← 博客首页</a></nav>
+<header>
+<p><strong>拓展认知边界 · 第 004 篇</strong>　2026 年 12 月 30 日 · 考古学 × 年代学 × 证据推理</p>
+<h1 id="一根木梁为什么既能证明不早于又能证明不晚于">一根木梁，为什么既能证明“不早于”，又能证明“不晚于”？</h1>
+<p>预计阅读 5 分钟 · 难度 ★★★☆☆</p>
+</header>
+<p>博物馆明早开门。今晚，布展的人递给你一张展签。</p>
+<blockquote>
+<p>1642 年，这支船队首次登岛，并于当年建成这座木屋。</p>
+</blockquote>
+<p>这是个虚构的校对任务。假设你手里有三条已经核实的证据。</p>
+<ul>
+<li>屋里一根梁所用的树，确切的砍伐年份是 1642 年。</li>
+<li>砍树的是随这支船队登岛的木匠，他上岸后在岛上就地取材。</li>
+<li>木屋第一次落成时，这根梁已经装好了。</li>
+</ul>
+<p>年份精确到了一年，人物、地点、木料也都对得上。<strong>展签上的两件事，你敢把哪一件定在 1642 年？</strong></p>
+<h2 id="一先把年份放在一个动词旁边">一、先把年份放在一个动词旁边</h2>
+<p>试着在脑中放一遍当年的画面。有人上岸，走进树林，挥斧砍树。木匠把树干加工成梁，架到墙上，最后给屋顶收了口。</p>
+<p>证据里唯一带着确切年份的动作是<strong>砍树</strong>。先把另外两个动作的年份遮住，只留先后顺序。</p>
+<blockquote>
+<p>船队首次登岛　→　在岛上砍树　→　木屋首次落成</p>
+</blockquote>
+<p>假如船队到 1643 年才第一次登岛，谁在前一年砍了树？反过来，假如木屋在 1641 年就已经落成，木匠怎么能在那时用上一棵第二年才被砍倒的树？</p>
+<p>现在试试另一段历史。船队在 1640 年登岛，1642 年砍树，1644 年建好木屋。三条证据全都成立，展签上说的两件事却都没发生在 1642 年。</p>
+<p>把展签拆成两行，就能把话说准。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">想知道的事</th>
+<th style="text-align: left;">这根梁能告诉你的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">船队首次登岛</td>
+<td style="text-align: left;">不晚于 1642 年</td>
+</tr>
+<tr>
+<td style="text-align: left;">木屋首次落成</td>
+<td style="text-align: left;">不早于 1642 年</td>
+</tr>
+</tbody>
+</table>
+<p>“同年”仍然有可能。三个动作分在同一年的不同月份，顺序也能成立。</p>
+<p>考古学里常用这种办法给年代划界。<a href="https://penelope.uchicago.edu/~grout/encyclopaedia_romana/imperialfora/vespasian/formaurbis.html">芝加哥大学网站上的《古罗马城平面图》释例</a>解释了这两种界限。应用时，问问自己要查的事和已知的事，哪一件必须先发生。<strong>要查的事必须在前，就能确定它最晚何时发生。要查的事必须在后，就能确定它最早何时可能发生。</strong></p>
+<h2 id="二抽走一条证据">二、抽走一条证据</h2>
+<p>馆里来了一封更正函。梁上的榫眼表明，它是一次维修时才换上去的。木匠和伐木年份的记录依然可信。</p>
+<p>先别动年份。刚才画的两支箭头里，哪一支断了？</p>
+<section id="experiment" aria-label="木梁与年代界限">
+<fieldset>
+<legend>保留哪些证据？</legend>
+<input type="checkbox" id="island" aria-controls="landtime" checked><label for="island">随船木匠在岛上砍树</label><input type="checkbox" id="house" aria-controls="buildtime" checked><label for="house">木梁在初次落成时已经装好</label>
+<div class="scene" aria-live="polite" aria-atomic="true">
+<b>砍树 · 1642 年</b>
+<div class="axis" aria-hidden="true"><i class="before"></i><i class="after"></i></div>
+<div class="bounds">
+<div id="landtime" class="land"><span>船队首次登岛</span><strong>不晚于 1642 年</strong><em>无法据此划界</em></div>
+<div id="buildtime" class="built"><span>木屋首次落成</span><strong>不早于 1642 年</strong><em>无法据此划界</em></div>
+</div></div>
+</fieldset>
+</section>
+<p>木匠仍得随船队先登岛，才能在岛上砍树。可是这棵树只需要赶在<strong>换梁</strong>之前砍下。木屋完全可能在 1641 年建好，1642 年砍树，1646 年才换梁。也可能在 1643 年建好，1646 年换梁。</p>
+<p>两段历史里的砍树年份、换梁年份都一样，落成年份却分居 1642 年两侧。再把砍伐日期精确到某个星期，也补不回那支断掉的箭头。</p>
+<h2 id="三三块木料把北欧人的足迹定到了哪一年">三、三块木料，把北欧人的足迹定到了哪一年？</h2>
+<p>把同一个问题带到加拿大纽芬兰岛的拉安斯欧克斯梅多遗址。这里真有几块带着切削痕迹的木料。要是你来写展签，会写“北欧人于公元 1021 年首次抵达这里”，还是“公元 1021 年，北欧人已在这里活动”？</p>
+<p>用来确定年代的第一条线索来自天空。公元 992 年到 993 年间，大气中的碳十四含量骤升，在许多地方的树木年轮中留下了可辨认的信号。<a href="https://www.rug.nl/news/2021/10/europeans-in-the-americas-1000-years-ago?lang=en">格罗宁根大学的研究介绍</a>说明了研究者如何用这次异常给木料定位。</p>
+<p>三块木料还保留着紧贴树皮的生长边缘。研究者把最外圈编为 0，往里一圈是 −1。按<a href="https://www.nature.com/articles/s41586-021-03972-8#Fig2">《自然》原论文图 2 和相邻正文</a>中的最佳匹配，编号 −29 的年轮对应公元 992 年。从那里往外走 29 个年轮间隔，正好走到 <strong>992 ＋ 29 ＝ 1021</strong>。三棵不同的树，最佳匹配都落在这一年。</p>
+<p>可树木只长年轮，不会把伐木者的名字也写进去。</p>
+<p><a href="https://pure.rug.nl/ws/portalfiles/portal/204883332/s41586_021_03972_8.pdf#page=3">研究团队在论文第 389 页</a>交代了另一部分证据。木料出自与北欧人有关的堆积层，切口有金属工具加工的特征。他们也考虑过捡来漂流木的可能性。三块木料都保留了在水上漂运时很容易磨掉的最外缘，使这个解释很难成立。</p>
+<p><a href="https://www.nature.com/articles/s41586-021-03972-8#Sec4">论文的结论</a>支持第二种写法。公元 1021 年，北欧人已在当地活动。</p>
+<p>至于哪一年<strong>第一次</strong>来，可以用刚才的办法检验。假设明天又出土十根同年砍下的木头，能排除“他们前几年就来过”吗？只增加同年伐木的证据，仍然排除不了早些年的到访。</p>
+<h2 id="四下一条证据该往哪边找">四、下一条证据，该往哪边找？</h2>
+<p>回到一份模拟故障记录。一个开关只会从“开”变成“关”一次，之后一直保持关闭。所有记录共用同一时钟，读数准确，记录的是读取当时的状态。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">时刻</th>
+<th style="text-align: left;">记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">09:40</td>
+<td style="text-align: left;">开关仍开着</td>
+</tr>
+<tr>
+<td style="text-align: left;">09:43</td>
+<td style="text-align: left;">新版本上线</td>
+</tr>
+<tr>
+<td style="text-align: left;">09:47</td>
+<td style="text-align: left;">首次读到开关关闭</td>
+</tr>
+</tbody>
+</table>
+<p>自动生成的复盘写道，“新版本上线四分钟后，开关关闭了。”你会让它过审吗？</p>
+<p>把“首次读到”这四个字放回去就能看出问题。设关闭时刻为 T，现有证据只够写下 <strong>09:40 ＜ T ≤ 09:47</strong>。09:42 关、09:45 关，都能留下这份记录。美国国家标准与技术研究院的<a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm">可靠性手册</a>也把精确的失效时刻和只知道失效发生在哪个区间的数据分开处理。</p>
+<p>现在，你只能额外调取一条记录。你要的是 09:48 又一次读到“关”，还是 09:44 读到“开”？</p>
+<p>前一条只会重复已知状态。后一条把范围缩到 <strong>09:44 ＜ T ≤ 09:47</strong>，整个区间都在上线之后。这样可以确认先后，至于开关为什么关，还得另找证据。</p>
+<p>下次看见一句带时间的结论，先把时间圈起来，问它究竟标记了哪个动作。再把你真正关心的动作挪到时间线另一侧试试。<strong>如果挪过去，所有记录仍能成立，就去找一条能排除那段历史的证据。</strong></p>
+<h2 id="五今日理解检验">五、今日理解检验</h2>
+<h3 id="1-原理判断">1. 原理判断</h3>
+<p>已知甲必须先于乙发生，乙必须先于丙发生。只知道乙发生于 1905 年，三个动作可以在同一年内先后完成。哪一项一定成立？</p>
+<ul>
+<li>A. 甲早于 1905 年，丙晚于 1905 年</li>
+<li>B. 甲不晚于 1905 年，丙不早于 1905 年</li>
+<li>C. 甲和丙都发生在 1905 年</li>
+</ul>
+<h3 id="2-证据应用">2. 证据应用</h3>
+<p>一座桥原建时就装好了两根梁，所用的树分别砍于 1711 年和 1715 年。第三根梁是后来维修时才换上的，所用的树砍于 1722 年。另有一幅可靠的 1719 年现场写生，画的是这座已经完工的桥。允许当年砍树、当年建成。仅据这些证据，桥首次落成的可能年份共有几个？首尾年份都计入。</p>
+<h3 id="3-跨情境迁移">3. 跨情境迁移</h3>
+<p>一台相机在 14:00 拍到一枚完整的鸟蛋，14:12 拍到幼鸟已经完全出壳。时钟准确，记录的是同一只幼鸟的连续孵化过程。幼鸟出壳后不会再回到壳里。要证明幼鸟<strong>完全出壳</strong>的时刻严格晚于 14:06，补到下面哪一张照片就足够？</p>
+<ul>
+<li>A. 14:05，幼鸟尚未完全出壳</li>
+<li>B. 14:07，幼鸟已经完全出壳</li>
+<li>C. 14:08，幼鸟仍有一半身体在蛋壳里</li>
+</ul>
+</article></main></body></html>
