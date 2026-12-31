@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://huiaz.github.io/2026/12/31/forecast-value/">
+<meta name="description" content="露天旧书摊该订哪份天气预报？调一调雨棚租金，看看预报的准确率、每次错误的代价和信息的价值，怎样影响同一个决定。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>两份天气预报，一份准九成，一份准七成，你愿意为哪份付钱？ · 拓展认知边界 005</title>
+<style>
+:root{--background:#faf9f5;--ink:#202d35;--muted:#526166;--accent:#086352;--viz-series-1:#39978c;--viz-series-2:#d27b37;--hair:#d2dcd7;--sheet:#f0f3ee}
+@media(prefers-color-scheme:dark){:root{--background:#151f23;--ink:#e5eeea;--muted:#b2c0bf;--accent:#81d6c5;--viz-series-1:#52b7ad;--viz-series-2:#ffad61;--hair:#384f52;--sheet:#1c2b2f}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--background);font:17px/1.95 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+article{width:min(100% - 40px,750px);margin:0 auto;padding:clamp(26px,6vw,72px) 0 84px;overflow-wrap:anywhere}
+nav{font-size:14px;margin-bottom:14px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}header{border-top:4px solid var(--accent);border-bottom:1px solid var(--hair);padding:18px 0 22px}
+header p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+header strong{color:var(--accent);letter-spacing:.06em}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(27px,5.1vw,39px);margin:22px 0 18px}h2{margin:2.1em 0 .9em;font-size:clamp(21px,3.6vw,26px)}
+h3{font-size:18px;margin:1.6em 0 .5em}
+a{color:var(--accent);text-underline-offset:4px}
+blockquote{margin:1.5em 0;padding:1px 1.2em;border-left:3px solid var(--accent);background:var(--sheet)}
+table{width:100%;font-size:.91em;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.65}
+th,td{padding:.68em .6em;border-bottom:1px solid var(--hair);vertical-align:top}
+th{background:var(--sheet)}
+ul{padding-left:1.4em}li{margin:.3em 0}li::marker{color:var(--accent)}
+
+#experiment{margin:1.6em 0;padding:clamp(14px,3vw,24px);border:1px solid var(--hair);border-radius:14px;background:var(--sheet);font-size:15px;font-variant-numeric:tabular-nums;line-height:1.55}
+fieldset{border:0;min-width:0;padding:0;margin:0}
+legend{padding:0;font-size:16px;font-weight:600;margin-bottom:10px}
+input[type=radio]{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0}
+label{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--hair);width:calc(20% - 4px);border-radius:8px;font-size:15px;min-height:44px;margin-right:5px;white-space:nowrap;background:var(--background)}
+label:last-of-type{margin-right:0}
+label:hover{border-color:var(--accent)}
+input:checked+label{background:var(--accent);color:var(--sheet);font-weight:bold;border-color:var(--accent)}
+input:focus-visible+label,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.key,.head,.row,.result{display:flex;align-items:center;gap:6px}
+.head,.row,.result{justify-content:space-between}
+.head{flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:14px}
+.key i{width:11px;height:11px;border-radius:3px}
+.rent{background:var(--viz-series-1)}
+.loss{background:var(--viz-series-2)}
+.key .loss{margin-left:7px}
+.bill{display:none}
+#c10:checked~.b10,#c15:checked~.b15,#c25:checked~.b25,#c30:checked~.b30,#c50:checked~.b50{display:block}
+.row{margin-top:14px;flex-wrap:wrap}
+.row b{min-width:4.1em}
+.row span{color:var(--muted);font-size:14px;flex:1}
+.row strong{font-size:17px}
+.track{display:flex;overflow:hidden;border-radius:5px;height:14px;background:var(--hair);margin-top:6px}
+.result{border-top:1px solid var(--hair);margin-top:18px;padding-top:13px;color:var(--accent);font-weight:bold;flex-wrap:wrap}
+details{border-top:1px solid var(--hair);padding-top:11px;margin-top:14px;color:var(--muted)}
+summary{cursor:pointer;font-size:14px}
+details table{color:var(--ink);margin:10px 0 4px}
+details p{font-size:13px;margin:5px 0 0}
+@media(max-width:540px){body{font-size:16px}article{width:calc(100% - 32px)}table{font-size:14px}th,td{padding:9px 5px}blockquote{padding:1px 1em}label{font-size:13px}.head,.row span,.key{font-size:13px}.row{font-size:14px}.row strong{font-size:15px}.row b{min-width:3.9em}.track{height:12px}.result{font-size:14px}details table{font-size:13px}}
+@media(max-width:360px){.row span{order:3;flex-basis:100%}label{font-size:12px}}
+@media print{body{font-size:11pt;background:white;color:black}article{width:100%;padding:0}h1,h2,h3{break-after:avoid}table,blockquote,#experiment{break-inside:avoid}#experiment{print-color-adjust:exact}fieldset,summary{display:none}details:not([open])>*,details::details-content{display:block;content-visibility:visible}}
+</style>
+</head>
+<body><main><article>
+<nav aria-label="博客导航"><a href="https://huiaz.github.io/">← 博客首页</a></nav>
+<header>
+<p><strong>拓展认知边界 · 第 005 篇</strong>　2026 年 12 月 31 日 · 日常决策 × 气象学 × 人工智能</p>
+<h1 id="两份天气预报一份准九成一份准七成你愿意为哪份付钱">两份天气预报，一份准九成，一份准七成，你愿意为哪份付钱？</h1>
+<p>预计阅读 6 分钟 · 难度 ★★★☆☆</p>
+</header>
+<p>周末，你在露天市集卖旧书。早上六点，市集管理员推着一车遮雨棚经过。一天 15 元，过时不候。租了，下雨也能保住全部的书。不租，遇上雨就有 100 元的书报废。</p>
+<p>两家天气服务都在六点前发预报，每天只报“有雨”或“无雨”。甲报对了九成，乙只报对七成。假如订阅费相同，只能选一家，<strong>你会把七成准的那份直接划掉吗？</strong></p>
+<p>先翻一下它们在同一批日子里的记录。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">过去 100 个出摊日</th>
+<th style="text-align: right;">甲</th>
+<th style="text-align: right;">乙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">报有雨，真下了</td>
+<td style="text-align: right;">10 天</td>
+<td style="text-align: right;">20 天</td>
+</tr>
+<tr>
+<td style="text-align: left;">报有雨，没下雨</td>
+<td style="text-align: right;">0 天</td>
+<td style="text-align: right;">30 天</td>
+</tr>
+<tr>
+<td style="text-align: left;">报无雨，却下了</td>
+<td style="text-align: right;">10 天</td>
+<td style="text-align: right;">0 天</td>
+</tr>
+<tr>
+<td style="text-align: left;">报无雨，没下雨</td>
+<td style="text-align: right;">80 天</td>
+<td style="text-align: right;">50 天</td>
+</tr>
+</tbody>
+</table>
+<p>这是一个模拟市集。假定未来每天的情况都独立，概率与表中比例相同。你没有别的天气线索，只求平均开销最低。下面都按每 100 个出摊日算账，暂时不收订阅费。</p>
+<h2 id="一最贵的那十个早晨">一、最贵的那十个早晨</h2>
+<p>先试一个直觉上很自然的办法。报有雨就租，报无雨就不租。</p>
+<p>甲有个让人安心的优点。它叫你掏钱的 10 天，每一天都下了雨。可你把账本翻到最后，还会看见另外 10 天的报废单。</p>
+<ul>
+<li>甲花了 10 × 15 ＝ 150 元租棚，另损失 10 × 100 ＝ 1,000 元的书，合计 <strong>1,150 元</strong>。</li>
+<li>乙让你租了 50 天，其中 30 天白租了。好在没淋坏一本书，合计 <strong>750 元</strong>。</li>
+</ul>
+<p>怎么从一份多错了 20 天的预报里省下 400 元？把两份账本摊开，乙多付了 40 天租金，共 600 元。换回来的是免掉那 10 张报废单，共 1,000 元。</p>
+<p>现在，管理员把租金涨到 30 元。两份预报的表现都没变。你还选乙吗？</p>
+<h2 id="二预报只管报租不租由你">二、预报只管报，租不租由你</h2>
+<p>先别急着把 15 换成 30。我们还没检查一个假设。听到“有雨”就掏钱，真的总划算吗？</p>
+<p>乙报有雨的 50 天里，实际下了 20 天。把这 50 个早晨单独拿出来，不租棚平均每天要损失多少钱？</p>
+<blockquote>
+<p>20 ÷ 50 × 100 ＝ 40 元。</p>
+</blockquote>
+<p>这就是听到乙报有雨时，你愿意为棚子付的最高日租。收 30 元，租。收 50 元，宁可偶尔淋湿。乙报无雨时，按题设下雨概率为零，花一元也不值。</p>
+<p>同样算一遍甲。按题设，它报有雨时一定下雨。它报无雨的 90 天里，仍有 10 天下雨，不租的平均损失约为 11.11 元。<strong>如果棚子只收 10 元，哪怕甲报无雨，你也该租。</strong></p>
+<p>这里用的是气象预报评估中的<a href="https://iea-pvps.org/wp-content/uploads/2025/08/article-t16-probabilistic-forecasts-tools-2025.pdf#page=6">成本与损失模型</a>。租棚可以完全避免损失时，只要比较两笔钱。</p>
+<blockquote>
+<p>租棚要付的确定费用，和看完这条预报后不租棚的平均损失。</p>
+</blockquote>
+<p>后者等于<strong>这类预报下的下雨概率 × 没租棚时每场雨造成的损失</strong>。两笔钱相等时，两种做法的平均开销相同。<a href="https://www.ecmwf.int/sites/default/files/elibrary/2003/11922-predictability-and-economic-value.pdf#page=5">欧洲中期天气预报中心的推导</a>有个重要前提，所用概率得能反映实际发生的频率。回到这份账本，得把发出同一种预报的日子挑出来算。乙的 70% 是所有日子中报对的比例，用它来估计收到“有雨”后淋湿书的风险，会把 40 元算成 70 元。</p>
+<h2 id="三换个租金看看谁还值得订">三、换个租金，看看谁还值得订</h2>
+<section id="experiment" aria-label="租棚决策实验">
+<fieldset>
+<legend>一天的雨棚租金</legend>
+<input type="radio" name="price" id="c10" aria-controls="budget10"><label for="c10">10 元</label><input type="radio" name="price" id="c15" aria-controls="budget15" checked><label for="c15">15 元</label><input type="radio" name="price" id="c25" aria-controls="budget25"><label for="c25">25 元</label><input type="radio" name="price" id="c30" aria-controls="budget30"><label for="c30">30 元</label><input type="radio" name="price" id="c50" aria-controls="budget50"><label for="c50">50 元</label>
+<div class="head"><span>每 100 天的最低预期开销</span><span class="key"><i class="rent"></i>租金<i class="loss"></i>损书</span></div>
+<div class="bill b10" id="budget10"><div class="row"><b>不看预报</b><span>租 100 天，淋雨损书 0 天</span><strong>1,000 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:50%"></i><i class="loss" style="width:0%"></i></div>
+<div class="row"><b>看甲</b><span>租 100 天，淋雨损书 0 天</span><strong>1,000 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:50%"></i><i class="loss" style="width:0%"></i></div>
+<div class="row"><b>看乙</b><span>租 50 天，淋雨损书 0 天</span><strong>500 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:25%"></i><i class="loss" style="width:0%"></i></div>
+<div class="result"><span>乙更省钱</span><span>比不看预报省 500 元</span></div></div>
+<div class="bill b15" id="budget15"><div class="row"><b>不看预报</b><span>租 100 天，淋雨损书 0 天</span><strong>1,500 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:75%"></i><i class="loss" style="width:0%"></i></div>
+<div class="row"><b>看甲</b><span>租 10 天，淋雨损书 10 天</span><strong>1,150 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:7.5%"></i><i class="loss" style="width:50%"></i></div>
+<div class="row"><b>看乙</b><span>租 50 天，淋雨损书 0 天</span><strong>750 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:37.5%"></i><i class="loss" style="width:0%"></i></div>
+<div class="result"><span>乙更省钱</span><span>比不看预报省 750 元</span></div></div>
+<div class="bill b25" id="budget25"><div class="row"><b>不看预报</b><span>租 0 天，淋雨损书 20 天</span><strong>2,000 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:0%"></i><i class="loss" style="width:100%"></i></div>
+<div class="row"><b>看甲</b><span>租 10 天，淋雨损书 10 天</span><strong>1,250 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:12.5%"></i><i class="loss" style="width:50%"></i></div>
+<div class="row"><b>看乙</b><span>租 50 天，淋雨损书 0 天</span><strong>1,250 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:62.5%"></i><i class="loss" style="width:0%"></i></div>
+<div class="result"><span>甲乙持平</span><span>比不看预报省 750 元</span></div></div>
+<div class="bill b30" id="budget30"><div class="row"><b>不看预报</b><span>租 0 天，淋雨损书 20 天</span><strong>2,000 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:0%"></i><i class="loss" style="width:100%"></i></div>
+<div class="row"><b>看甲</b><span>租 10 天，淋雨损书 10 天</span><strong>1,300 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:15%"></i><i class="loss" style="width:50%"></i></div>
+<div class="row"><b>看乙</b><span>租 50 天，淋雨损书 0 天</span><strong>1,500 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:75%"></i><i class="loss" style="width:0%"></i></div>
+<div class="result"><span>甲更省钱</span><span>比不看预报省 700 元</span></div></div>
+<div class="bill b50" id="budget50"><div class="row"><b>不看预报</b><span>租 0 天，淋雨损书 20 天</span><strong>2,000 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:0%"></i><i class="loss" style="width:100%"></i></div>
+<div class="row"><b>看甲</b><span>租 10 天，淋雨损书 10 天</span><strong>1,500 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:25%"></i><i class="loss" style="width:50%"></i></div>
+<div class="row"><b>看乙</b><span>租 0 天，淋雨损书 20 天</span><strong>2,000 元</strong></div>
+<div class="track" aria-hidden="true"><i class="rent" style="width:0%"></i><i class="loss" style="width:100%"></i></div>
+<div class="result"><span>甲更省钱</span><span>比不看预报省 500 元</span></div></div>
+</fieldset>
+<details><summary>对照全部租金</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">每天租金</th>
+<th style="text-align: right;">不看预报</th>
+<th style="text-align: right;">看甲</th>
+<th style="text-align: right;">看乙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">10 元</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">500</td>
+</tr>
+<tr>
+<td style="text-align: left;">15 元</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">1,150</td>
+<td style="text-align: right;">750</td>
+</tr>
+<tr>
+<td style="text-align: left;">25 元</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">1,250</td>
+<td style="text-align: right;">1,250</td>
+</tr>
+<tr>
+<td style="text-align: left;">30 元</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">1,300</td>
+<td style="text-align: right;">1,500</td>
+</tr>
+<tr>
+<td style="text-align: left;">50 元</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">2,000</td>
+</tr>
+</tbody>
+</table>
+<p>表中是每 100 天各自采用最省钱做法的预计总开销，单位为元。</p></details>
+</section>
+<p>再看日租 30 元。甲花 1,300 元，乙花 1,500 元，这次该选甲。两家到底在哪个价位打平？</p>
+<p>试试日租 25 元。乙比甲多租 40 天，多花的 1,000 元恰好抵掉它挽救的书钱。再往上加租金，甲就占了上风。</p>
+<p>为什么还要算“不看预报”那一栏？因为卖预报的人马上要来收订阅费了。</p>
+<p>租金 15 元时，即使你什么都不订，也可以天天租棚，花 1,500 元。若从不租棚，预计要损失 2,000 元。你本来就能选便宜的那一种。所以乙这份预报每 100 天最多值 <strong>1,500 − 750 ＝ 750 元</strong>。如果甲已经免费提供，放弃甲、改用乙最多只值得再付 <strong>1,150 − 750 ＝ 400 元</strong>。</p>
+<p>同一份预报，换个备选方案就换了价钱。这就是决策理论中的<a href="https://artint.info/3e/html/ArtInt3e.Ch12.S4.html">信息价值</a>。给信息定价，要看拿到它以后能比手上最好的做法多省多少。</p>
+<p>租金 50 元时，乙的“有雨”能把下雨概率从平常的 20% 提到 40%，可你听完还是不租。听到“无雨”也不租。乙给了你新消息，却没帮你省下一分钱。</p>
+<h2 id="四把租棚账本带到值班桌上">四、把租棚账本带到值班桌上</h2>
+<p>现实里也能看到类似的差异。欧洲中期天气预报中心的研究者用 2001 年至 2002 年冬季北半球热带以外地区的数据，评估提前五天预报“24 小时降水量超过 1 毫米”的效果。<a href="https://www.ecmwf.int/sites/default/files/elibrary/2003/11922-predictability-and-economic-value.pdf#page=4">研究报告图 3</a>比较了三种做法，分别把采取行动的概率门槛设为 20%、50% 和 80%。同一套概率预报，有的人在概率还低时就采取预防措施更划算，有的人适合等到更有把握。差别在于预防成本相对于可避免损失有多大。</p>
+<p>最容易算错的恰好是“可避免”三个字。假如雨棚漏水，下雨时搭了棚仍会损失 60 元的书，那么一次下雨最多只能挽回 40 元。乙报有雨时，棚子就只值 40% × 40 ＝ <strong>16 元</strong>。即使日租仍是 30 元，这次也该让管理员把车推走。</p>
+<p>换到值班桌上，问题就成了“这通电话能挽回多少损失”。假设夜里叫醒同事能把一次故障的影响从 60 分钟缩短到 50 分钟，这是打电话唯一能带来的好处。评估这条告警时，先问抢回的那 10 分钟值多少，再乘以收到这类告警后确实发生故障的概率。把结果和叫醒人的代价换成同一种单位，才好决定夜里要不要响铃。</p>
+<p>下次有人推荐一个更准的判断工具，可以请他把一次真实决策写成两行。</p>
+<blockquote>
+<p>没有它，我原本会怎么做？<br />
+有了它，我会在哪些时候改做另一件事，能少损失多少？</p>
+</blockquote>
+<p>如果看完所有可能的结果，最好的动作都和第一行一样，这笔订阅费就可以省下了。</p>
+<h2 id="五今日理解检验">五、今日理解检验</h2>
+<h3 id="1-原理判断">1. 原理判断</h3>
+<p>某条新消息会改变你对降雨概率的估计，但无论收到哪种结果，最省钱的做法都是不租棚。没有这条消息时，不租也最省钱。只考虑租棚这一项决策，消息本身每次能节省多少预期开销？</p>
+<ul>
+<li>A. 零元</li>
+<li>B. 一天的租金</li>
+<li>C. 要知道消息的准确率才能确定</li>
+</ul>
+<h3 id="2-数值应用">2. 数值应用</h3>
+<p>沿用开头的预报记录和长期概率。雨棚完全防雨，日租 18 元。不租棚且下雨时，损失 100 元。甲已免费提供，改订乙就不能继续看甲。按最低平均开销计算，每 100 个出摊日最多可以为乙支付多少元订阅费，才不会比继续用甲更贵？</p>
+<h3 id="3-跨情境迁移">3. 跨情境迁移</h3>
+<p>一家剧场收到设备预警后，当晚演出中断的概率为 30%。中断一次损失 1,000 元。租用备用设备要付 150 元，不改变中断概率，但能把中断时的损失降至 600 元（不含租金）。没有其他费用，只比较当晚的预期总开销。收到预警后应怎样做？</p>
+<ul>
+<li>A. 租，预期少花 150 元</li>
+<li>B. 不租，预期少花 30 元</li>
+<li>C. 两种做法的预期开销相同</li>
+</ul>
+</article></main></body></html>
