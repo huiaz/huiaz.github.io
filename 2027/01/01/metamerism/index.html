@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://huiaz.github.io/2027/01/01/metamerism/">
+<meta name="description" content="一块补丁为什么换了灯就露馅？用一台能换灯的验布机看懂同色异谱，再找出四项都没变的模型评测漏掉了什么。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>店里配得天衣无缝的袖口，怎么一出门就有了色差？ · 拓展认知边界 006</title>
+<style>
+:root{--background:#faf9f5;--ink:#202d35;--muted:#526166;--accent:#086352;--viz-series-1:#39978c;--viz-series-2:#d27b37;--hair:#d2dcd7;--sheet:#f0f3ee}
+@media(prefers-color-scheme:dark){:root{--background:#151f23;--ink:#e5eeea;--muted:#b2c0bf;--accent:#81d6c5;--viz-series-1:#52b7ad;--viz-series-2:#ffad61;--hair:#384f52;--sheet:#1c2b2f}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--background);font:17px/1.95 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+article{width:min(100% - 40px,750px);margin:0 auto;padding:clamp(26px,6vw,72px) 0 84px;overflow-wrap:anywhere}
+nav{font-size:14px;margin-bottom:14px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}header{border-top:4px solid var(--accent);border-bottom:1px solid var(--hair);padding:18px 0 22px}
+header p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+header strong{color:var(--accent);letter-spacing:.06em}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(27px,5.1vw,39px);margin:22px 0 18px}h2{margin:2.1em 0 .9em;font-size:clamp(21px,3.6vw,26px)}
+h3{font-size:18px;margin:1.6em 0 .5em}
+a{color:var(--accent);text-underline-offset:4px}
+blockquote{margin:1.5em 0;padding:1px 1.2em;border-left:3px solid var(--accent);background:var(--sheet)}
+table{width:100%;font-size:.91em;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.65}
+th,td{padding:.68em .6em;border-bottom:1px solid var(--hair);vertical-align:top}
+th{background:var(--sheet)}
+ul{padding-left:1.4em}li{margin:.3em 0}li::marker{color:var(--accent)}
+
+#experiment{margin:1.6em 0;padding:clamp(14px,3vw,24px);border:1px solid var(--hair);border-radius:14px;background:var(--sheet);font-size:15px;font-variant-numeric:tabular-nums;line-height:1.55}
+fieldset{border:0;min-width:0;padding:0;margin:0}
+legend{padding:0;font-size:17px;font-weight:650;margin-bottom:12px}
+input[type=radio]{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0}
+label{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--hair);width:calc((100% - 12px)/3);border-radius:8px;font-size:15px;min-height:44px;margin-right:6px;white-space:nowrap;background:var(--background)}
+label:last-of-type{margin-right:0}
+label:hover{border-color:var(--accent)}
+input:checked+label{background:var(--accent);color:var(--sheet);font-weight:bold;border-color:var(--accent)}
+input:focus-visible+label,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lamp{display:none}
+#lamp1:checked~.case1,#lamp2:checked~.case2,#lamp3:checked~.case3{display:block}
+.light,.key,.meter,.footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.light{font-size:14px;color:var(--muted);margin:16px 0 8px;flex-wrap:wrap}
+.light b{letter-spacing:.05em;color:var(--ink)}
+.key{justify-content:center;gap:18px;font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:11px;height:11px;border-radius:3px}
+.old{background:var(--viz-series-1)}
+.new{background:var(--viz-series-2)}
+.rack{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 12px;padding-top:4px;text-align:center}
+.meter{height:132px;gap:8%;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--muted);margin:0 12% 8px}
+.stick{width:28%;max-width:42px;border-radius:4px 4px 0 0;position:relative}
+.stick b{white-space:nowrap;position:absolute;left:50%;bottom:100%;transform:translateX(-50%);line-height:1.5;color:var(--ink);font-size:17px}
+.dial{display:block;font-weight:600}
+.rack small{font-size:13px;color:var(--muted)}
+.footer{padding-top:12px;margin-top:14px;border-top:1px solid var(--hair);align-items:flex-start;flex-wrap:wrap}
+.footer strong{color:var(--accent)}
+details{border-top:1px solid var(--hair);padding-top:11px;margin-top:14px;color:var(--muted)}
+summary{cursor:pointer;font-size:14px}
+details table{margin-top:8px;color:var(--ink)}
+@media(max-width:540px){body{font-size:16px}article{width:calc(100% - 32px)}table{font-size:14px}th,td{padding:9px 4px}blockquote{padding:1px 1em}label,.footer{font-size:14px}.meter{margin:0 6% 7px}.stick{width:30%}.light,.rack small{font-size:13px}details table{font-size:13px}}
+@media(max-width:390px){table{font-size:13px}article>table:first-of-type th:first-child{width:24%}label{font-size:13px}.rack small{font-size:12px}.light{justify-content:center}details table{font-size:12px}details th,details td{padding:8px 2px}}
+@media print{body{font-size:11pt;background:white;color:black}article{width:100%;padding:0}h1,h2,h3{break-after:avoid}table,blockquote,#experiment{break-inside:avoid}#experiment{print-color-adjust:exact}fieldset,summary{display:none}details:not([open])>*,details::details-content{display:block;content-visibility:visible}}
+</style>
+</head>
+<body><main><article>
+<nav aria-label="博客导航"><a href="https://huiaz.github.io/">← 博客首页</a></nav>
+<header>
+<p><strong>拓展认知边界 · 第 006 篇</strong>　2027 年 1 月 1 日 · 色彩科学 × 视觉感知 × 模型评估</p>
+<h1 id="店里配得天衣无缝的袖口怎么一出门就有了色差">店里配得天衣无缝的袖口，怎么一出门就有了色差？</h1>
+<p>预计阅读 5 分钟 · 难度 ★★★☆☆</p>
+</header>
+<p>你有件穿了好些年的蓝外套，袖口磨破了。裁缝从一摞边角料里找出一块蓝布，贴着旧袖子比了又比。店里看不出色差，走出店门，新袖口却显得有点紫。</p>
+<p>他打算把店里的灯调亮一倍。你提议先别加亮，换一盏灯试试。</p>
+<p><strong>假设两块布在原灯下确实配得完全一样，光靠加亮，能让那点差别显出来吗？</strong></p>
+<h2 id="一验布机上只有三只表">一、验布机上只有三只表</h2>
+<p>先借一台虚构的验布机。它把光按波长分成四段。每一段照到布上，布都会反射其中一部分。下面的数字特意选得便于手算。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">布料的反射率</th>
+<th style="text-align: right;">第一段</th>
+<th style="text-align: right;">第二段</th>
+<th style="text-align: right;">第三段</th>
+<th style="text-align: right;">第四段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">旧袖子</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;">新袖口</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">40%</td>
+</tr>
+</tbody>
+</table>
+<p>店里的灯在每段都送来 10 份光。旧袖子依次反射 <strong>4、2、4、2</strong> 份，新袖口反射 <strong>2、4、2、4</strong> 份。没有一段相同。</p>
+<p>可这台机器只有三只表。左表把第一、二段加起来，中表加第二、三段，右表加第三、四段。每只表只显示两段的总和。</p>
+<p>你站在看不到布料的另一头。助手先放旧袖子，再换新袖口。两次测量，哪根表针的位置会变？</p>
+<p>三根都没变。你先看到 6、6、6，然后又是 6、6、6。</p>
+<p>把旧袖子的四个数分别减去新袖口的四个数，会得到一行很有用的数字。</p>
+<blockquote>
+<p>＋2　　−2　　＋2　　−2</p>
+</blockquote>
+<p>每只表都恰好把一对大小相等、正负相反的数加在一起。现在你可以回答裁缝了。假如每一段光都加倍，差值会变成 ＋4、−4、＋4、−4。三只表都升到 12，换布前后的读数还是一样。</p>
+<h2 id="二把五份光从第二段挪到第三段">二、把五份光从第二段挪到第三段</h2>
+<p>把灯换成另一盏，四段的光量依次是 <strong>10、5、15、10</strong>。总量仍是 40 份。</p>
+<p>先只算中表。旧袖子在第二段反射 5 × 20% ＝ 1 份，第三段反射 15 × 40% ＝ 6 份。中表读 7。新袖口的中表会读多少？</p>
+<section id="experiment" aria-label="模拟验布机">
+<fieldset>
+<legend>换一盏灯，比较三只表的读数</legend>
+<input type="radio" name="lamp" id="lamp1" aria-controls="view1" checked><label for="lamp1">原灯</label><input type="radio" name="lamp" id="lamp2" aria-controls="view2"><label for="lamp2">原灯加倍</label><input type="radio" name="lamp" id="lamp3" aria-controls="view3"><label for="lamp3">换一盏灯</label>
+<div class="lamp case1" id="view1">
+<div class="light"><span>四段入射光量（份）</span><b>10　10　10　10</b></div>
+<div class="rack">
+<div><div class="meter"><span class="stick old" style="height:48px"><b aria-label="旧袖子 6 份">6</b></span><span class="stick new" style="height:48px"><b aria-label="新袖口 6 份">6</b></span></div><span class="dial">左表</span><small>一、二段</small></div>
+<div><div class="meter"><span class="stick old" style="height:48px"><b aria-label="旧袖子 6 份">6</b></span><span class="stick new" style="height:48px"><b aria-label="新袖口 6 份">6</b></span></div><span class="dial">中表</span><small>二、三段</small></div>
+<div><div class="meter"><span class="stick old" style="height:48px"><b aria-label="旧袖子 6 份">6</b></span><span class="stick new" style="height:48px"><b aria-label="新袖口 6 份">6</b></span></div><span class="dial">右表</span><small>三、四段</small></div>
+</div><div class="key"><span><i class="old"></i>旧袖子</span><span><i class="new"></i>新袖口</span></div>
+<div class="footer"><strong>三只表都相同</strong><span>中表　2 ＋ 4 ＝ 6　4 ＋ 2 ＝ 6</span></div></div>
+<div class="lamp case2" id="view2">
+<div class="light"><span>四段入射光量（份）</span><b>20　20　20　20</b></div>
+<div class="rack">
+<div><div class="meter"><span class="stick old" style="height:96px"><b aria-label="旧袖子 12 份">12</b></span><span class="stick new" style="height:96px"><b aria-label="新袖口 12 份">12</b></span></div><span class="dial">左表</span><small>一、二段</small></div>
+<div><div class="meter"><span class="stick old" style="height:96px"><b aria-label="旧袖子 12 份">12</b></span><span class="stick new" style="height:96px"><b aria-label="新袖口 12 份">12</b></span></div><span class="dial">中表</span><small>二、三段</small></div>
+<div><div class="meter"><span class="stick old" style="height:96px"><b aria-label="旧袖子 12 份">12</b></span><span class="stick new" style="height:96px"><b aria-label="新袖口 12 份">12</b></span></div><span class="dial">右表</span><small>三、四段</small></div>
+</div><div class="key"><span><i class="old"></i>旧袖子</span><span><i class="new"></i>新袖口</span></div>
+<div class="footer"><strong>三只表都相同</strong><span>中表　4 ＋ 8 ＝ 12　8 ＋ 4 ＝ 12</span></div></div>
+<div class="lamp case3" id="view3">
+<div class="light"><span>四段入射光量（份）</span><b>10　5　15　10</b></div>
+<div class="rack">
+<div><div class="meter"><span class="stick old" style="height:40px"><b aria-label="旧袖子 5 份">5</b></span><span class="stick new" style="height:32px"><b aria-label="新袖口 4 份">4</b></span></div><span class="dial">左表</span><small>一、二段</small></div>
+<div><div class="meter"><span class="stick old" style="height:56px"><b aria-label="旧袖子 7 份">7</b></span><span class="stick new" style="height:40px"><b aria-label="新袖口 5 份">5</b></span></div><span class="dial">中表</span><small>二、三段</small></div>
+<div><div class="meter"><span class="stick old" style="height:64px"><b aria-label="旧袖子 8 份">8</b></span><span class="stick new" style="height:56px"><b aria-label="新袖口 7 份">7</b></span></div><span class="dial">右表</span><small>三、四段</small></div>
+</div><div class="key"><span><i class="old"></i>旧袖子</span><span><i class="new"></i>新袖口</span></div>
+<div class="footer"><strong>中表相差 2 份</strong><span>中表　1 ＋ 6 ＝ 7　2 ＋ 3 ＝ 5</span></div></div>
+</fieldset>
+<details><summary>对照三次读数</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">照明条件</th>
+<th style="text-align: center;">旧袖子三只表</th>
+<th style="text-align: center;">新袖口三只表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">原灯</td>
+<td style="text-align: center;">6、6、6</td>
+<td style="text-align: center;">6、6、6</td>
+</tr>
+<tr>
+<td style="text-align: left;">原灯加倍</td>
+<td style="text-align: center;">12、12、12</td>
+<td style="text-align: center;">12、12、12</td>
+</tr>
+<tr>
+<td style="text-align: left;">换一盏灯</td>
+<td style="text-align: center;">5、7、8</td>
+<td style="text-align: center;">4、5、7</td>
+</tr>
+</tbody>
+</table></details>
+</section>
+<p>新袖口的中表读 2 ＋ 3 ＝ 5。旧袖子反射率较高的第三段分到了更多光，原来抵消得干干净净的两个差值，现在一个是 −1，另一个是 ＋3。</p>
+<p>两块布从头到尾都没变。<strong>换灯改变了各段光在读数里占的分量，让原先互相抵消的差异留了下来。</strong></p>
+<h2 id="三人眼也会这样吗">三、人眼也会这样吗？</h2>
+<p>在明亮环境下，具有正常三色视觉的人主要靠三类视锥细胞分辨颜色。它们对不同波长的敏感程度各不相同，响应范围又有重叠。每一类给出的信号，都汇集了许多波长的贡献。<a href="https://visionbook.mit.edu/color.html#the-machinery-of-the-eye">麻省理工学院的《计算机视觉基础》教材</a>画出了三条敏感度曲线。</p>
+<p>这就解释了验布机为什么要装三只表。真实曲线比“两段相加”复杂得多。例子里的四段光不能用来预言袖口究竟偏紫还是偏绿。</p>
+<p>把一束光在各个波长上的强度画成曲线，就得到了它的光谱。两条不同的光谱曲线，经过同一套测色规则汇总，可能得到完全相同的三个数，也就是相同的三刺激值。色彩科学把这种现象叫作<strong>同色异谱</strong>。<a href="https://cie.co.at/eilvterm/17-23-008">国际照明委员会的术语定义</a>特意保留了“规定的测色系统”这个条件。</p>
+<p>对不发荧光、表面近似哑光的布料，在固定角度下，可以把<a href="https://visionbook.mit.edu/color.html#light-reflecting-from-surfaces">各波长的反射光强度</a>看成入射光强度乘以对应反射率，再乘一个和几何条件有关的系数。只要灯在各波长上严格等比例变亮，线性的三通道读数也会等比例放大。</p>
+<p>原灯下配得再准，仍不能倒推出两块布在每个波长上都反射了同样比例的光。换一种光谱，原来的差异才有机会显出来，但也可能继续抵消。实际比色还要留心<a href="https://visionbook.mit.edu/color.html#linear-algebraic-interpretation-of-color-matching">眼睛对亮度的适应和周围的颜色</a>。</p>
+<p>有项研究把这个问题带到了户外。福斯特等人在葡萄牙北部采集了 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2040061/#S3">50 幅城乡场景的高光谱图像</a>。这种图像为每个像素保留了许多波段的信息，研究者可以用它计算，同一片景物换一种日光照明后会怎样。</p>
+<p>他们先挑出在第一种日光下色差低于判别门槛的像素对，再看换光后有多少跨过了这道门槛。按这个标准，研究者估计，随着场景类别和光照组合的不同，这个比例约为<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2040061/#S18">三成到六成</a>。</p>
+<p>这里有个容易读错的地方。研究者用光谱数据和视觉模型估算这个比例，分母只包括第一轮已经很难分辨的配对。这既不能告诉我们随手抓两块布撞色的概率，也不能直接拿来预测裁缝店的退货率。</p>
+<h2 id="四第四只表装在哪里">四、第四只表，装在哪里？</h2>
+<p>回到店里。老板愿意添一只表，专门显示四段反射光的总量。这能替你看出原灯下的差别吗？</p>
+<p>旧袖子合计 12，新袖口也合计 12。其实左表加右表就是这只新表的数。倒是只看第一段的简陋探头能立刻分出 4 和 2。</p>
+<p>再看一份模拟的人工智能评测。四格各有 100 道不同的题。两个版本做的是同一套题，箭头两侧分别是旧版和新版答错的题数。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">题目</th>
+<th style="text-align: center;">问答</th>
+<th style="text-align: center;">摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中文</td>
+<td style="text-align: center;">0 → 8</td>
+<td style="text-align: center;">8 → 0</td>
+</tr>
+<tr>
+<td style="text-align: left;">英文</td>
+<td style="text-align: center;">8 → 0</td>
+<td style="text-align: center;">0 → 8</td>
+</tr>
+</tbody>
+</table>
+<p>按语言看，中文、英文各错 8 道，没变。按任务看，问答、摘要各错 8 道，也没变。再添一张总错题数看板，两版都是 16 道。</p>
+<p>可如果你靠它回答中文问题，你关心的那一格从全对变成了错 8 道。把四格的变化写出来，每一行、每一列都有一个 ＋8 和一个 −8。跟验布机一样，变化恰好在每次求和时抵消了。</p>
+<p>下次打算补一项观测，先用纸笔试一遍。</p>
+<blockquote>
+<p>写出一种你很在意、现有读数却看不出来的变化。把它代入新指标。新指标会动吗？</p>
+</blockquote>
+<p>如果也不动，就换一种量法。裁缝把两块布带到你常穿这件外套的地方，评测的人把中文问答单独列出来。多看这一眼，正好看在原来抵消的地方。</p>
+<h2 id="五今日理解检验">五、今日理解检验</h2>
+<h3 id="1-原理判断">1. 原理判断</h3>
+<p>开头的验布机按原规则线性读数，没有噪声和量程限制。两块布在某盏灯下三只表读数相同。哪项操作一定会让两块布继续得到相同读数？</p>
+<ul>
+<li>A. 将这盏灯每一段的光量都乘以 3</li>
+<li>B. 只把四段光量的总和维持不变，任意重新分配</li>
+<li>C. 只给第一段增加 5 份光</li>
+</ul>
+<h3 id="2-数值应用">2. 数值应用</h3>
+<p>沿用开头的反射率表。把四段入射光量依次调为 10、10、5、15 份。验布机的右表只计算第三段和第四段反射光之和。放入新袖口，右表读多少份？</p>
+<h3 id="3-跨情境迁移">3. 跨情境迁移</h3>
+<p>一家仓库有东、西两个库区，各有上午班和下午班。与昨天相比，今天东区上午多发 6 箱、下午少发 6 箱，西区上午少发 6 箱、下午多发 6 箱。除此之外没有变化。以下哪项统计的数值会改变？</p>
+<ul>
+<li>A. 东区全天发货量</li>
+<li>B. 两个库区上午发货量之和</li>
+<li>C. 东区上午与西区下午发货量之和</li>
+</ul>
+</article></main></body></html>
