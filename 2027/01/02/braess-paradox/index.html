@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://huiaz.github.io/2027/01/02/braess-paradox/">
+<meta name="description" content="电影节开了一条接驳近路。让四辆车逐一改道，看看最后一位司机省下的一分钟去了哪里，理解布雷斯悖论。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>一条谁都可以不走的近路，怎么让每个人都慢了一分钟？ · 拓展认知边界 007</title>
+<style>
+:root{--background:#faf9f5;--ink:#202d35;--muted:#526166;--accent:#086352;--viz-series-1:#39978c;--viz-series-2:#d27b37;--hair:#d2dcd7;--sheet:#f0f3ee}
+@media(prefers-color-scheme:dark){:root{--background:#151f23;--ink:#e5eeea;--muted:#b2c0bf;--accent:#81d6c5;--viz-series-1:#52b7ad;--viz-series-2:#ffad61;--hair:#384f52;--sheet:#1c2b2f}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--background);font:17px/1.95 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+article{width:min(100% - 40px,750px);margin:0 auto;padding:clamp(26px,6vw,72px) 0 84px;overflow-wrap:anywhere}
+nav{font-size:14px;margin-bottom:14px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}header{border-top:4px solid var(--accent);border-bottom:1px solid var(--hair);padding:18px 0 22px}
+header p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+header strong{color:var(--accent);letter-spacing:.06em}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(27px,5.1vw,39px);margin:22px 0 18px}h2{margin:2.1em 0 .9em;font-size:clamp(21px,3.6vw,26px)}
+h3{font-size:18px;margin:1.6em 0 .5em}
+a{color:var(--accent);text-underline-offset:4px}
+blockquote{margin:1.5em 0;padding:1px 1.2em;border-left:3px solid var(--accent);background:var(--sheet)}
+table{width:100%;font-size:.91em;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.65}
+th,td{padding:.68em .6em;border-bottom:1px solid var(--hair);vertical-align:top}
+th{background:var(--sheet)}
+ul{padding-left:1.4em}li{margin:.3em 0}li::marker{color:var(--accent)}
+
+#experiment{margin:1.5em 0;padding:clamp(12px,3vw,24px);border:1px solid var(--hair);border-radius:14px;background:var(--sheet);font-size:15px;font-variant-numeric:tabular-nums;line-height:1.55}
+fieldset{border:0;min-width:0;padding:0;margin:0}
+legend{padding:0;font-size:16px;font-weight:650;margin-bottom:10px}
+input[type=radio]{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0}
+label{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--hair);width:calc(20% - 4px);border-radius:8px;font-size:15px;min-height:44px;margin-right:5px;white-space:nowrap;background:var(--background)}
+label:last-of-type{margin-right:0}
+label:hover{border-color:var(--accent)}
+input:checked+label{background:var(--accent);color:var(--sheet);font-weight:bold;border-color:var(--accent)}
+input:focus-visible+label,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.scene{display:none}
+#n0:checked~.s0,#n1:checked~.s1,#n2:checked~.s2,#n3:checked~.s3,#n4:checked~.s4{display:block}
+svg{display:block;width:min(100%,465px);margin:14px auto 17px;overflow:visible}
+svg text{font-size:16px;fill:var(--ink);text-anchor:middle;font-weight:550}
+svg .faint{font-size:15px;fill:var(--muted);font-weight:400}
+svg .signal{fill:var(--accent);font-weight:650}
+.vehicles{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.vehicles div{display:grid;gap:1px}
+.vehicles div+div{border-left:1px solid var(--hair)}
+.vehicles span{font-size:14px;color:var(--muted)}
+.vehicles strong{font-size:18px}
+.vehicles .moving strong{color:var(--accent)}
+.total{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;border-block:1px solid var(--hair);padding:12px 0;margin:16px 0 12px}
+.total b{color:var(--accent);font-size:17px;white-space:nowrap}
+details{color:var(--muted)}
+summary{cursor:pointer;font-size:14px}
+details table{margin-top:8px;color:var(--ink)}
+@media(max-width:540px){body{font-size:16px}article{width:calc(100% - 32px)}table{font-size:14px}th,td{padding:9px 4px}blockquote{padding:1px 1em}label,.total{font-size:14px}.total b,.vehicles strong{font-size:16px}.vehicles span{font-size:13px}details table{font-size:13px}}
+@media(max-width:390px){table{font-size:13px}label,.vehicles span{font-size:12px}.total{font-size:13px}.total b{font-size:15px}details table{font-size:12px}details th,details td{padding:8px 2px}}
+@media print{body{font-size:11pt;background:white;color:black}article{width:100%;padding:0}h1,h2,h3{break-after:avoid}table,blockquote,#experiment{break-inside:avoid}#experiment{print-color-adjust:exact}input,label,legend,summary{display:none}details:not([open])>*,details::details-content{display:block;content-visibility:visible}}
+</style>
+</head>
+<body><main><article>
+<nav aria-label="博客导航"><a href="https://huiaz.github.io/">← 博客首页</a></nav>
+<header>
+<p><strong>拓展认知边界 · 第 007 篇</strong>　2027 年 1 月 2 日 · 博弈论 × 交通科学 × 系统调度</p>
+<h1 id="一条谁都可以不走的近路怎么让每个人都慢了一分钟">一条谁都可以不走的近路，怎么让每个人都慢了一分钟？</h1>
+<p>预计阅读 5 分钟 · 难度 ★★★☆☆</p>
+</header>
+<p>四辆接驳车每天从车站开到电影节会场。两辆走北线，两辆走南线，大家都用 7 分钟。</p>
+<p>今天，半路上开了一条单向联络道。你是第一个试走的司机，只用了 5 分钟。明天早上，另外三位司机也会看到你的行车记录。</p>
+<p><strong>如果你只想让自己的乘客早点到，明天还会走这条近路吗？假如四个人都这么想，你还能省下那两分钟吗？</strong></p>
+<h2 id="一先坐进第一辆车">一、先坐进第一辆车</h2>
+<p>这是一张虚构的路线图。四辆车出发前各选一条完整路线。每段路的用时只看这一批有几辆车选了它，不考虑到达路口的先后。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">路线</th>
+<th style="text-align: left;">前半程</th>
+<th style="text-align: left;">后半程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">北线</td>
+<td style="text-align: left;">北桥</td>
+<td style="text-align: left;">林荫道，固定 5 分钟</td>
+</tr>
+<tr>
+<td style="text-align: left;">南线</td>
+<td style="text-align: left;">湖边路，固定 5 分钟</td>
+<td style="text-align: left;">南桥</td>
+</tr>
+</tbody>
+</table>
+<p>两座桥各算各的。几辆车用这座桥，每辆过桥就要几分钟，算上自己。原来每座桥各有两辆车，北线用 2 ＋ 5 分钟，南线用 5 ＋ 2 分钟。谁要是单独改走另一条线，就得挤上有三辆车的桥，从 7 分钟变成 8 分钟。于是大家都愿意照旧走。</p>
+<p>新开的联络道从北桥出口通向南桥入口，不能反向行驶。为了好算，忽略联络道本身的用时。现在可以先过北桥，再过南桥，把两段固定要走 5 分钟的路都绕开。</p>
+<p>假设你原来走北线，其他人不动。你仍要过北桥，所以北桥还是两辆车。南桥多了你，变成三辆。你的新用时是 <strong>2 ＋ 3 ＝ 5 分钟</strong>。</p>
+<p>那两辆原本就要过南桥的车，各多花了几分钟？</p>
+<p>它们都从 7 分钟变成 8 分钟。你省下的两分钟，恰好分摊到了两位同事身上。</p>
+<h2 id="二最后一位改道的司机">二、最后一位改道的司机</h2>
+<p>试着让四位司机依次改走近路。先是一位北线司机，接着一位南线司机，再轮到剩下的北线、南线司机。每次只改一个人的选择，然后用新的车数重算所有人的用时。</p>
+<section id="experiment" aria-label="电影节接驳车选路实验">
+<fieldset>
+<legend>让几辆车改走近路？</legend>
+<input type="radio" name="short" id="n0" aria-controls="scene0" checked><label for="n0">0 辆</label><input type="radio" name="short" id="n1" aria-controls="scene1"><label for="n1">1 辆</label><input type="radio" name="short" id="n2" aria-controls="scene2"><label for="n2">2 辆</label><input type="radio" name="short" id="n3" aria-controls="scene3"><label for="n3">3 辆</label><input type="radio" name="short" id="n4" aria-controls="scene4"><label for="n4">4 辆</label>
+<div class="scene s0" id="scene0"><svg viewBox="0 0 360 234" role="img" aria-label="车站至会场，北桥 2 辆车，每车 2 分钟。南桥 2 辆车，每车 2 分钟。单向联络道 0 辆车，计零分钟。林荫道和湖边路各需五分钟。">
+<g opacity="1"><path d="M25 117 L180 40" stroke="var(--accent)" stroke-width="4.4" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(102.5 78.5) rotate(-26.4)"/></g><g opacity="1"><path d="M180 40 L335 117" stroke="var(--muted)" stroke-width="4.4" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(257.5 78.5) rotate(26.4)"/></g><g opacity="1"><path d="M25 117 L180 194" stroke="var(--muted)" stroke-width="4.4" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(102.5 155.5) rotate(26.4)"/></g><g opacity="1"><path d="M180 194 L335 117" stroke="var(--accent)" stroke-width="4.4" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(257.5 155.5) rotate(-26.4)"/></g><g opacity="0.38"><path d="M180 40 L180 194" stroke="var(--viz-series-2)" stroke-width="2.0" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--viz-series-2)" transform="translate(180.0 117.0) rotate(90)"/></g><circle cx="25" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="40" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="194" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="335" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/>
+<text x="25" y="92">车站</text><text x="335" y="92">会场</text>
+<text x="72" y="20" class="signal">北桥 · 2 辆</text><text x="72" y="41">2 分钟</text>
+<text x="288" y="20" class="faint">林荫道</text><text x="288" y="41" class="faint">5 分钟</text>
+<text x="72" y="208" class="faint">湖边路</text><text x="72" y="229" class="faint">5 分钟</text>
+<text x="288" y="208" class="signal">南桥 · 2 辆</text><text x="288" y="229">2 分钟</text>
+<text x="138" y="123">联络道</text><text x="219" y="123">0 分钟</text>
+</svg><div class="vehicles"><div><span>1 号 · 北线</span><strong>7 分钟</strong></div><div><span>2 号 · 南线</span><strong>7 分钟</strong></div><div><span>3 号 · 北线</span><strong>7 分钟</strong></div><div><span>4 号 · 南线</span><strong>7 分钟</strong></div></div><div class="total"><span>两条旧线各走两辆</span><b>合计 28 分钟</b></div></div>
+<div class="scene s1" id="scene1"><svg viewBox="0 0 360 234" role="img" aria-label="车站至会场，北桥 2 辆车，每车 2 分钟。南桥 3 辆车，每车 3 分钟。单向联络道 1 辆车，计零分钟。林荫道和湖边路各需五分钟。">
+<g opacity="1"><path d="M25 117 L180 40" stroke="var(--accent)" stroke-width="4.4" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(102.5 78.5) rotate(-26.4)"/></g><g opacity="1"><path d="M180 40 L335 117" stroke="var(--muted)" stroke-width="3.2" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(257.5 78.5) rotate(26.4)"/></g><g opacity="1"><path d="M25 117 L180 194" stroke="var(--muted)" stroke-width="4.4" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(102.5 155.5) rotate(26.4)"/></g><g opacity="1"><path d="M180 194 L335 117" stroke="var(--accent)" stroke-width="5.6" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(257.5 155.5) rotate(-26.4)"/></g><g opacity="1"><path d="M180 40 L180 194" stroke="var(--viz-series-2)" stroke-width="3.2" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--viz-series-2)" transform="translate(180.0 117.0) rotate(90)"/></g><circle cx="25" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="40" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="194" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="335" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/>
+<text x="25" y="92">车站</text><text x="335" y="92">会场</text>
+<text x="72" y="20" class="signal">北桥 · 2 辆</text><text x="72" y="41">2 分钟</text>
+<text x="288" y="20" class="faint">林荫道</text><text x="288" y="41" class="faint">5 分钟</text>
+<text x="72" y="208" class="faint">湖边路</text><text x="72" y="229" class="faint">5 分钟</text>
+<text x="288" y="208" class="signal">南桥 · 3 辆</text><text x="288" y="229">3 分钟</text>
+<text x="138" y="123">联络道</text><text x="219" y="123">0 分钟</text>
+</svg><div class="vehicles"><div class="moving"><span>1 号 · 近路</span><strong>5 分钟</strong></div><div><span>2 号 · 南线</span><strong>8 分钟</strong></div><div><span>3 号 · 北线</span><strong>7 分钟</strong></div><div><span>4 号 · 南线</span><strong>8 分钟</strong></div></div><div class="total"><span>1 号车省下 2 分钟</span><b>合计 28 分钟</b></div></div>
+<div class="scene s2" id="scene2"><svg viewBox="0 0 360 234" role="img" aria-label="车站至会场，北桥 3 辆车，每车 3 分钟。南桥 3 辆车，每车 3 分钟。单向联络道 2 辆车，计零分钟。林荫道和湖边路各需五分钟。">
+<g opacity="1"><path d="M25 117 L180 40" stroke="var(--accent)" stroke-width="5.6" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(102.5 78.5) rotate(-26.4)"/></g><g opacity="1"><path d="M180 40 L335 117" stroke="var(--muted)" stroke-width="3.2" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(257.5 78.5) rotate(26.4)"/></g><g opacity="1"><path d="M25 117 L180 194" stroke="var(--muted)" stroke-width="3.2" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(102.5 155.5) rotate(26.4)"/></g><g opacity="1"><path d="M180 194 L335 117" stroke="var(--accent)" stroke-width="5.6" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(257.5 155.5) rotate(-26.4)"/></g><g opacity="1"><path d="M180 40 L180 194" stroke="var(--viz-series-2)" stroke-width="4.4" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--viz-series-2)" transform="translate(180.0 117.0) rotate(90)"/></g><circle cx="25" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="40" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="194" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="335" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/>
+<text x="25" y="92">车站</text><text x="335" y="92">会场</text>
+<text x="72" y="20" class="signal">北桥 · 3 辆</text><text x="72" y="41">3 分钟</text>
+<text x="288" y="20" class="faint">林荫道</text><text x="288" y="41" class="faint">5 分钟</text>
+<text x="72" y="208" class="faint">湖边路</text><text x="72" y="229" class="faint">5 分钟</text>
+<text x="288" y="208" class="signal">南桥 · 3 辆</text><text x="288" y="229">3 分钟</text>
+<text x="138" y="123">联络道</text><text x="219" y="123">0 分钟</text>
+</svg><div class="vehicles"><div><span>1 号 · 近路</span><strong>6 分钟</strong></div><div class="moving"><span>2 号 · 近路</span><strong>6 分钟</strong></div><div><span>3 号 · 北线</span><strong>8 分钟</strong></div><div><span>4 号 · 南线</span><strong>8 分钟</strong></div></div><div class="total"><span>2 号车省下 2 分钟</span><b>合计 28 分钟</b></div></div>
+<div class="scene s3" id="scene3"><svg viewBox="0 0 360 234" role="img" aria-label="车站至会场，北桥 3 辆车，每车 3 分钟。南桥 4 辆车，每车 4 分钟。单向联络道 3 辆车，计零分钟。林荫道和湖边路各需五分钟。">
+<g opacity="1"><path d="M25 117 L180 40" stroke="var(--accent)" stroke-width="5.6" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(102.5 78.5) rotate(-26.4)"/></g><g opacity="0.38"><path d="M180 40 L335 117" stroke="var(--muted)" stroke-width="2.0" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(257.5 78.5) rotate(26.4)"/></g><g opacity="1"><path d="M25 117 L180 194" stroke="var(--muted)" stroke-width="3.2" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(102.5 155.5) rotate(26.4)"/></g><g opacity="1"><path d="M180 194 L335 117" stroke="var(--accent)" stroke-width="6.8" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(257.5 155.5) rotate(-26.4)"/></g><g opacity="1"><path d="M180 40 L180 194" stroke="var(--viz-series-2)" stroke-width="5.6" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--viz-series-2)" transform="translate(180.0 117.0) rotate(90)"/></g><circle cx="25" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="40" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="194" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="335" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/>
+<text x="25" y="92">车站</text><text x="335" y="92">会场</text>
+<text x="72" y="20" class="signal">北桥 · 3 辆</text><text x="72" y="41">3 分钟</text>
+<text x="288" y="20" class="faint">林荫道</text><text x="288" y="41" class="faint">5 分钟</text>
+<text x="72" y="208" class="faint">湖边路</text><text x="72" y="229" class="faint">5 分钟</text>
+<text x="288" y="208" class="signal">南桥 · 4 辆</text><text x="288" y="229">4 分钟</text>
+<text x="138" y="123">联络道</text><text x="219" y="123">0 分钟</text>
+</svg><div class="vehicles"><div><span>1 号 · 近路</span><strong>7 分钟</strong></div><div><span>2 号 · 近路</span><strong>7 分钟</strong></div><div class="moving"><span>3 号 · 近路</span><strong>7 分钟</strong></div><div><span>4 号 · 南线</span><strong>9 分钟</strong></div></div><div class="total"><span>3 号车省下 1 分钟</span><b>合计 30 分钟</b></div></div>
+<div class="scene s4" id="scene4"><svg viewBox="0 0 360 234" role="img" aria-label="车站至会场，北桥 4 辆车，每车 4 分钟。南桥 4 辆车，每车 4 分钟。单向联络道 4 辆车，计零分钟。林荫道和湖边路各需五分钟。">
+<g opacity="1"><path d="M25 117 L180 40" stroke="var(--accent)" stroke-width="6.8" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(102.5 78.5) rotate(-26.4)"/></g><g opacity="0.38"><path d="M180 40 L335 117" stroke="var(--muted)" stroke-width="2.0" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(257.5 78.5) rotate(26.4)"/></g><g opacity="0.38"><path d="M25 117 L180 194" stroke="var(--muted)" stroke-width="2.0" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--muted)" transform="translate(102.5 155.5) rotate(26.4)"/></g><g opacity="1"><path d="M180 194 L335 117" stroke="var(--accent)" stroke-width="6.8" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--accent)" transform="translate(257.5 155.5) rotate(-26.4)"/></g><g opacity="1"><path d="M180 40 L180 194" stroke="var(--viz-series-2)" stroke-width="6.8" fill="none"/><path d="M-6 -7 L8 0 L-6 7 Z" fill="var(--viz-series-2)" transform="translate(180.0 117.0) rotate(90)"/></g><circle cx="25" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="40" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="180" cy="194" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/><circle cx="335" cy="117" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="3"/>
+<text x="25" y="92">车站</text><text x="335" y="92">会场</text>
+<text x="72" y="20" class="signal">北桥 · 4 辆</text><text x="72" y="41">4 分钟</text>
+<text x="288" y="20" class="faint">林荫道</text><text x="288" y="41" class="faint">5 分钟</text>
+<text x="72" y="208" class="faint">湖边路</text><text x="72" y="229" class="faint">5 分钟</text>
+<text x="288" y="208" class="signal">南桥 · 4 辆</text><text x="288" y="229">4 分钟</text>
+<text x="138" y="123">联络道</text><text x="219" y="123">0 分钟</text>
+</svg><div class="vehicles"><div><span>1 号 · 近路</span><strong>8 分钟</strong></div><div><span>2 号 · 近路</span><strong>8 分钟</strong></div><div><span>3 号 · 近路</span><strong>8 分钟</strong></div><div class="moving"><span>4 号 · 近路</span><strong>8 分钟</strong></div></div><div class="total"><span>4 号车省下 1 分钟</span><b>合计 32 分钟</b></div></div>
+</fieldset>
+<details><summary>对照五次行车记录</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">走近路的车数</th>
+<th style="text-align: right;">北桥车数</th>
+<th style="text-align: right;">南桥车数</th>
+<th style="text-align: right;">四车总用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">28 分钟</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">28 分钟</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">28 分钟</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">30 分钟</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">32 分钟</td>
+</tr>
+</tbody>
+</table></details>
+</section>
+<p>把画面停在第三辆车刚改完的时候。前三辆都走近路，各用 3 ＋ 4 ＝ 7 分钟。最后那辆还走南线，要用 5 ＋ 4 ＝ 9 分钟。</p>
+<p>现在换你开最后一辆。改道以后，你还得过南桥，桥上仍然有四辆车。你把原来 5 分钟的湖边路换成了 4 分钟的北桥。这一趟你能早到 1 分钟。</p>
+<p>再看其他人。他们三个明明没改路线，北桥却从 3 分钟变成了 4 分钟。</p>
+<blockquote>
+<p>你省了 1 分钟，三位同事各多花 1 分钟。四辆车加起来，多花了 2 分钟。</p>
+</blockquote>
+<p>于是四个人都用了 8 分钟。每个人改道那一刻都给自己省了时间，最后每个人却比没有近路时慢了 1 分钟。</p>
+<h2 id="三既然都慢了为什么没人改回去">三、既然都慢了，为什么没人改回去？</h2>
+<p>四辆车都走近路时，如果你独自改回北线，你依然要和另外三辆车共用北桥，然后再走 5 分钟的林荫道。你要花 <strong>4 ＋ 5 ＝ 9 分钟</strong>。改回南线也一样。</p>
+<p>你很想回到大家各用 7 分钟的那一天。可你一个人握着方向盘，只能把自己的 8 分钟变成 9 分钟。</p>
+<p>在博弈论里，给定其他人的选择，谁都不能单靠自己换个方案过得更好，这种局面叫作<a href="https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch08.pdf#page=3">纳什均衡</a>。</p>
+<p>而且这里的结果跟改道顺序无关。只要还有人走旧路线，他就能保留原来要过的那座桥，把固定 5 分钟的路换成另一座桥。即使算上自己，那座桥也最多只要 4 分钟。只要每个人都只求自己更快，就没有人愿意留在旧路线上。</p>
+<p><strong>多一条路，统一调度能做到的最好成绩不会变差。可让每个人各自选路，新的均衡却可能让所有人都更慢。</strong> 这就是<a href="https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch08.pdf#page=4">布雷斯悖论</a>。调度员完全可以让南北两条旧线各走两辆车，继续保持每人 7 分钟。</p>
+<h2 id="四真人会走到这一步吗">四、真人会走到这一步吗？</h2>
+<p>摩根等人在诺丁汉大学做过一场选路实验，请参与者在电脑上点选路线。八人一组，组内不能商量。每轮结束，你会知道自己用过的路有多少人走、付出了多少代价，却看不到如果走另一条路会怎样。<a href="https://faculty.haas.berkeley.edu/rjmorgan/traffic.pdf#page=16">实验设计</a>里有个值得留意的细节，部分小组先用旧路网，另一部分先用有联络道的路网。</p>
+<p>参与这项比较的六组人，在每种路网上各走了 60 轮。单看各自的后 30 轮，<a href="https://faculty.haas.berkeley.edu/rjmorgan/traffic.pdf#page=25">论文表 8</a>中旧路网平均通行成本为 58.59，增加联络道的路网为 63.43。逐组比较，六组的平均成本都上升了。这些数字是实验里的成本单位，不能当成路上实测的分钟数。</p>
+<p>那就把新路都关掉吗？另一项研究用<a href="https://michael-gastner.com/publications/full_text_pub/YounGastnerJeong2008.pdf#page=2">波士顿地区的路网</a>建模，把从哈佛广场到波士顿公园的车流量固定在同一水平，每次只在模型里关掉一段路，再重新计算大家会怎样选路。研究者逐一测试了 246 条有向路段，发现其中有 6 条，单独关闭时能减少均衡下的延误。大多数路段关了反而更慢。<a href="https://michael-gastner.com/publications/full_text_pub/YounGastnerJeong2008.pdf#page=4">研究者还指出</a>，换一对起终点，哪些路段产生这种效果也可能改变。</p>
+<h2 id="五试用时省下的两分钟推广后还在吗">五、试用时省下的两分钟，推广后还在吗？</h2>
+<p>想象四个团队各有一批视频要处理，先转写，再翻译。甲平台转写快，乙平台翻译快。以前只能整批交给一家，现在打通了接口，可以先用甲转写，再交给乙翻译。</p>
+<p>第一个试用团队拿到了漂亮的加速数据。你准备给所有团队默认打开这个开关。还有一个问题值得先问。</p>
+<blockquote>
+<p>当所有人都能挑出最快的那两步时，这两步各要扛几份工作？</p>
+</blockquote>
+<p>如果各团队共用甲的转写队列和乙的翻译队列，第一批的耗时只能说明当时的负载。可以在隔离环境里固定同一批任务，先按原分配跑一遍，再只让一个团队改道，最后让所有团队按各自用时重新选路。每轮同时记下改道者省了多少、没改道的人多等了多久。</p>
+<p>如果增加使用者不会拖慢别人，故事里那笔额外的等待就无从产生。决定要不要全量开放前，尤其值得盯住的，正是那几个还没用上新功能的人。</p>
+<h2 id="六今日理解检验">六、今日理解检验</h2>
+<h3 id="1-原理判断">1. 原理判断</h3>
+<p>在开头的四车模型里，所有人走近路时每人用 8 分钟，协调分流时每人只用 7 分钟。为什么前一种安排仍然是纳什均衡？</p>
+<ul>
+<li>A. 它让四辆车的总用时最短</li>
+<li>B. 其他三辆车不动时，任何一位司机独自改走旧线都会更慢</li>
+<li>C. 只要每个人用时相同，就一定达到了均衡</li>
+</ul>
+<h3 id="2-数值应用">2. 数值应用</h3>
+<p>沿用开头的道路和计时规则，今天只有两辆车。联络道开放前，北线和南线各走一辆。开放后，两辆都改走近路。与开放前相比，每辆车节省几分钟？</p>
+<h3 id="3-跨情境迁移">3. 跨情境迁移</h3>
+<p>四个项目各提交一个任务。三个用共享机器，一个用独立机器。共享机器上同时有几项任务，每项就用几分钟。独立机器固定用 5 分钟。四项任务同时启动。若最后一个项目也改用共享机器，其他项目的选择不变，四项任务各自耗时相加会怎样变化？</p>
+<ul>
+<li>A. 减少 1 分钟</li>
+<li>B. 不变</li>
+<li>C. 增加 2 分钟</li>
+</ul>
+</article></main></body></html>
